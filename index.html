@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>قرآن الفجر</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f1f3f5"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="قرآن الفجر">
 
-<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Scheherazade+New&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Scheherazade+New&family=Tajawal:wght@400;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#111;--mut:#667;--line:#d8dbe0;--ok:#1b7f3b;--bad:#c0392b;--near:#d97706;--blue:#003f8a;--green:#1d6b3a}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -124,7 +124,7 @@ header{display:none!important}
 .sheet{margin-top:0!important;border-radius:0!important}
 #tools{display:flex!important;background:#e8f2e8}
 main>#tools{padding:calc(6px + env(safe-area-inset-top)) 6px 4px!important}
-body.full #full,body:not(.full) #back,body:not(.full) #gear{display:none!important}
+body.full #full,body:not(.full) #back{display:none!important}
 #tools>#full>img{border:0;box-shadow:0 0 0 2px #2fae5c}
 #tools #gear>svg{padding:9px;fill:none;stroke:#1d6b3a;stroke-width:1.900;stroke-linecap:round}
 #ver{position:absolute;top:-3px;left:calc(50% - 27px);font:700 .6rem/1 sans-serif;font-style:normal;background:#f0c850;color:#14314f;border-radius:7px;padding:2px 5px}
@@ -206,6 +206,34 @@ html,body,#main0,#card,#view{background:var(--pbg)!important}
 .odd{border:2px solid var(--near);color:var(--near);border-radius:12px;padding:8px;margin:8px 0;text-align:center;font-size:.9rem}.odd b{display:block;font:1.35rem Amiri,serif;margin:4px 0}.odd small{display:block}
 .grp{border:2px solid var(--tbr,#d2d6da);border-radius:16px;padding:8px 10px;margin-bottom:12px}.grp h3{margin:0 0 2px;text-align:center;font-size:1.1rem;color:var(--acc);border-bottom:3px solid var(--acc);padding-bottom:5px}.grp .set{border:0;border-radius:0;margin:0;padding:8px 0;box-shadow:none;background:none}.grp .set+.set{border-top:1px solid #c9ced3}.grp .set>b{font-size:.95rem}.grp .set .last{display:inline-block;margin-inline-start:8px;color:#666;font-size:.75rem}
 .ttl{display:none;background:var(--acc);color:#fff;text-align:center;font-weight:700;font-size:1.15rem;padding:10px;border-radius:14px;flex:none}body.tsm:not(.rep):not(.full) .ttl{display:block}body.tsm:not(.rep):not(.full) .tabs2,body.tsm:not(.rep):not(.full) .sels{display:none!important}
+/* 56: the top bar and the mushaf stay where they are; only what is under the mushaf changes */
+body #main0 #tools{box-sizing:border-box;height:calc(78px + env(safe-area-inset-top));padding:calc(6px + env(safe-area-inset-top)) 3px 4px!important;flex:none}
+body #main0 #tools>button{flex:1 1 0!important;font-size:.64rem!important}
+body #main0 #tools>#full,body #main0 #tools>#back{flex-grow:1.35!important}
+body #main0 #tools>button>svg,body #main0 #tools>button>img{width:46px!important;height:46px!important}
+.sheet{padding:0!important}
+.sheet>:not(#card){margin-inline:7px}
+.sheet>#card{order:1;border-radius:0;box-shadow:none}
+.sheet>.bar:not(#repbar){order:2}
+.sheet>#heard,.sheet>#status,.sheet>canvas{order:3}
+.sheet>#foot{order:4;margin-bottom:7px}
+body.rep .sels{display:none!important}
+#view .pg{justify-content:flex-start}
+body #main0 #ver{left:2px}
+/* the five quarter bookmarks */
+.qm{display:flex;flex-direction:column;gap:8px;min-height:100%;box-sizing:border-box;padding:4px 2px 8px;font-family:'Noto Naskh Arabic',Amiri,serif;line-height:1.6;text-align:right}
+.qm h2{margin:0;text-align:center;font-size:1.45rem;color:#111}
+#view .qm button{font-family:'Noto Naskh Arabic',Amiri,serif;color:#1f252d;margin:0;width:100%;text-align:right}
+#view .qm .qc{flex:1 0 auto;min-height:96px;display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #d5d9de;border-radius:18px;padding:8px 14px}
+#view .qm .qc.new{background:#e4f1eb;border:3px solid #0f5c46}
+.qc i{flex:none;width:44px;height:44px;border-radius:22px;background:#4b525c;color:#fff;font-style:normal;font-size:1.35rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.qc.new i{background:#0f5c46}
+.qc span{display:flex;flex-direction:column;min-width:0}
+.qc small{font-size:1rem;font-weight:700;color:#0f5c46}
+.qc b{font-size:1.45rem}
+.qc em{font-style:normal;font-size:1.15rem;color:#3b434d}
+#view .qm .qpos{border:2px solid #0f5c46;border-radius:14px;background:#fff;padding:8px 12px;font-size:1.15rem;font-weight:700;text-align:center}
+.qm p{margin:auto 8px;text-align:center;font-size:1.25rem;color:#3b434d}
 </style></head><body><main id="main0">
 <header><span style="flex:1"></span><button id="goto" aria-label="موضع وصولي"><svg viewBox="0 0 32 32"><path id="orn" d="M16 2l3.5 3.6 5-.4.9 4.9 4.3 2.6L27.500 16l2.200 3.300-4.300 2.600-.9 4.900-5-.4L16 30l-3.500-3.600-5 .4-.9-4.900-4.3-2.600L4.5 16 2.300 12.7l4.300-2.600.9-4.9 5 .4z"/><circle cx="16" cy="16" r="7"/></svg></button></header>
 <div class="sheet">
@@ -224,7 +252,7 @@ html,body,#main0,#card,#view{background:var(--pbg)!important}
 <div id="toast" hidden></div>
 <div id="pop" hidden><button></button></div>
 <input type="file" id="file" accept="audio/*,video/*" hidden>
-<div id="panel" hidden><b>الإعدادات - النسخة 55</b>
+<div id="panel" hidden><b>الإعدادات - النسخة 56</b>
 <label>لون الحركات<select data-k="hk"><option value="">أسود (الأصلي)</option><option value="#d11212">أحمر</option><option value="#12803a">أخضر</option><option value="#1557c0">أزرق</option></select></label>
 <label>لون أرقام الآيات<select data-k="num"><option value="#016a63">فيروزي</option><option value="#1d6b3a">أخضر</option></select></label>
 <label>اتجاه المصحف<select data-k="nav"><option value="v">عمودي (اسحب للأعلى)</option><option value="h">أفقي (صفحة صفحة)</option></select></label>
@@ -429,7 +457,8 @@ function full(on,start,keepHistory){if(document.body.classList.contains("full")=
  else{if(wantFs){wantFs=false;goFs()}if(!keepHistory&&history.state&&history.state.full)history.back()}}
 /* the browser only hides its bar after a touch: the first tap on the opened mushaf does it */
 let wantFs=false;
-function goFs(){try{const r=document.documentElement,q=r.requestFullscreen&&r.requestFullscreen({navigationUI:"hide"});q&&q.catch(()=>{})}catch(e){}}
+/* no fullscreen request: the browser announces it with a notice and the page jumps when its height changes */
+function goFs(){}
 function firstTap(e){if(!wantFs||e.target.closest("#back,#rep2,#gear,span.n"))return;wantFs=false;goFs()}
 V.addEventListener("click",firstTap);$("tools").addEventListener("click",firstTap);
 /* auto scroll: one, two or three arrows; a touch on the mushaf stops it (vertical mushaf only) */
@@ -485,7 +514,7 @@ function openFind(){if(state!=="idle"){saved("أنهِ القراءة أولاً
 function closeFind(){if($("find").hidden)return;$("find").hidden=true;$("fq").blur();if(history.state&&history.state.find)history.back()}
 $("fq").oninput=()=>{shown=60;search();$("fl").scrollTop=0};
 $("srch").onclick=openFind;
-$("gear").innerHTML=ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100" style="stroke:#c9982e;stroke-width:2.600"/><circle cx="12" cy="12" r="6.600"/>')+'الإعدادات<i id="ver">55</i>';
+$("gear").innerHTML=ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100" style="stroke:#c9982e;stroke-width:2.600"/><circle cx="12" cy="12" r="6.600"/>')+'الإعدادات<i id="ver">56</i>';
 ["full","back","mk2","ab","zb","srch","rep2","gear"].forEach(i=>$("tools").append($(i)));$("main0").prepend($("tools"));
 /* while the search is open, any button of the tools row only closes it */
 $("tools").addEventListener("click",e=>{if(!$("find").hidden){e.stopPropagation();closeFind()}},true);
@@ -707,10 +736,25 @@ function centerMarks(){V.querySelectorAll("span.n[data-g]").forEach(s=>{if(!s.cl
   w=m.actualBoundingBoxRight+m.actualBoundingBoxLeft,x=(box.width-m.width)/2+(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2,y=y0+(m.actualBoundingBoxDescent-m.actualBoundingBoxAscent)/2,r=w*.34;
  s.style.background="radial-gradient(circle "+r+"px at "+x+"px "+y+"px,var(--mk,#d62828aa) 96%,transparent 100%)"})}
 function paintMarks(){V.querySelectorAll("span.n[data-g]").forEach(s=>s.classList.toggle("mk",!!marked(+s.dataset.g)));centerMarks();ornament()}
+/* ---------- bookmarks: the last five quarters (rub' al-hizb) that a saved place has covered ---------- */
+/* starts of the 240 quarters: the marks printed in the mushaf, the juz starts, and the ones that open a surah */
+const QS=(()=>{const q=new Set(JZ);D.p.forEach(([,lines],p)=>{let g=D.pv[p];lines.forEach(l=>{if(Array.isArray(l))l.forEach(x=>{if(x.length===1)g++;else if(!x[1])q.add(g)})})});
+  [4,5,7,8,9,16,20,22,24,25,26,27,29,30,33,40,49,55,56,62,65,66,68,69,72,75,80,82,84,87,90,94].forEach(n=>q.add(SUR[n-1].start));return[...q].sort((a,b)=>a-b)})();
+const qEnd=i=>(i<QS.length-1?QS[i+1]:VS.length)-1,QN=["الأول","الثاني","الثالث","الرابع"];
+const qName=i=>"الحزب "+ar((i>>2)+1)+" - الربع "+QN[i%4];
+const covering=(a,b)=>{const r=[];for(let i=QS.length-1;i>=0;i--){const e=qEnd(i);if(e>=a&&e<=b)r.push(i)}return r};
+function lastQuarters(){const r=[];for(const x of log){for(const i of covering(x.a,x.b))if(!r.includes(i)){r.push(i);if(r.length===5)return r}}return r}
+function qRange(i){const a=VS[QS[i]],b=VS[qEnd(i)];return a.s===b.s?a.s.name+" "+ar(a.a)+" - "+ar(b.a):a.s.name+" "+ar(a.a)+" - "+b.s.name+" "+ar(b.a)}
+function quarterCards(){const box=el("div","qm"),open=g=>{full(true);go(g)};box.append(el("h2","","آخر ٥ أرباع أتممتها"));
+  if(mark&&VS[mark.g]){const v=VS[mark.g],b=el("button","qpos","📍 آخر موضع: "+v.s.name+" · الآية "+ar(v.a));b.onclick=()=>open(mark.g);box.append(b)}
+  const list=lastQuarters();if(!list.length)box.append(el("p","","لا توجد أرباع مكتملة بعد. اضغط رقم آخر آية في الربع ثم «حفظ»."));
+  list.forEach((i,k)=>{const b=el("button","qc"+(k?"":" new")),t=el("span");if(!k)t.append(el("small","","✓ آخر ربع أتممته"));
+    t.append(el("b","",qName(i)),el("em","","الجزء "+ar((i>>3)+1)+" · "+qRange(i)));b.append(el("i","",ar(k+1)),t);b.onclick=()=>open(qEnd(i));box.append(b)});
+  V.append(box)}
 /* a new mark logs what was read since the previous one (same surah), otherwise from the surah's start */
 function setMark(g){const from=mark&&mark.g<g&&VS[mark.g].s===VS[g].s?mark.g+1:VS[g].s.start;
  mark={g};log.unshift({a:from,b:g,at:new Date().toLocaleString("ar-SA-u-ca-gregory")});log=log.slice(0,200);
- const ok=put("tasmeeMark",mark)&&put("tasmeeLog",log);paintMarks();saved(ok?"حُفظ موضعك ✓":"تعذّر الحفظ على هذا المتصفح")}
+ const ok=put("tasmeeMark",mark)&&put("tasmeeLog",log);paintMarks();const done=covering(from,g)[0];saved(ok?done===undefined?"حُفظ موضعك ✓":"أتممت "+qName(done)+" ✓":"تعذّر الحفظ على هذا المتصفح")}
 function unmark(){if(log[0]&&mark&&log[0].b===mark.g)log.shift();mark=log[0]?{g:log[0].b}:null;put("tasmeeMark",mark);put("tasmeeLog",log);paintMarks();saved("أُلغي الحفظ")}
 const hidePop=()=>$("pop").hidden=true;
 V.addEventListener("click",e=>{const s=e.target.closest("span.n[data-g]");if(!s||view!=="page"||state!=="idle"){hidePop();return}
@@ -798,7 +842,7 @@ const wide="display:block;width:100%;margin-bottom:6px;white-space:normal";
 function listReports(){view="report";$("nav").hidden=true;V.className="";V.style.fontSize="20px";V.style.paddingTop="8px";V.textContent="";V.scrollTop=0;
  document.querySelectorAll("#repbar button").forEach(b=>b.className=b.dataset.rep===repTab?"on":"");
  const none=()=>line("لا توجد تقارير بعد","color:var(--mut)");
- if(repTab==="mark"){if(!log.length)none();log.forEach(x=>{const n=lineCount(x.a,x.b),b=el("button","",x.at+" · "+VS[x.a].s.name+" من "+ar(VS[x.a].a)+" إلى "+ar(VS[x.b].a)+" · "+ar(n)+(n>2&&n<11?" أسطر":" سطر"));b.style.cssText=wide;b.onclick=()=>{full(true);go(x.b)};V.append(b)});return}
+ if(repTab==="mark"){quarterCards();return}
  if(sets.length)cards(listReports);else none()}
 $("hist").onclick=()=>{page();document.body.classList.add("rep");listReports();
  try{const h=history.state;if(h&&(h.full||h.report))history.replaceState({report:1},"");else history.pushState({report:1},"")}catch(e){}};
@@ -886,7 +930,7 @@ $("gear").onclick=()=>{if(state!=="idle")return;$("panel").hidden=false;openSect
 addEventListener("popstate",closePanel);
 $("try").onclick=()=>{wake();buzz()};
 $("defaults").onclick=()=>{Object.assign(S,DEF);store();apply()};
-$("close").onclick=()=>{if(history.state&&history.state.settings)history.back();else closePanel();if(!document.body.classList.contains("full"))full(true)};
+$("close").onclick=()=>{if(history.state&&history.state.settings)history.back();else closePanel()};
 const openSection=h=>{$("panel").querySelectorAll(".gh").forEach(x=>{const on=x===h;x.classList.toggle("on",on);x.setAttribute("aria-expanded",on);x.querySelector("em").textContent=on?"▴":"▾";x.nextElementSibling.hidden=!on})};
 {const P=$("panel"),lab=k=>P.querySelector('[data-k="'+k+'"]').closest("label"),hd=document.createElement("div"),cl=$("close");hd.className="hd";cl.textContent="→ رجوع";
  let at=hd;const sections=[["📖","المصحف",[lab("nav"),lab("script"),lab("font")]],
