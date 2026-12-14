@@ -331,14 +331,32 @@ html.rot #tf .box{top:8px;max-width:none;left:8px;right:8px}
 #tf .hdr b{font-size:1.05rem}#tf .hdr button{background:#49515b;color:#fff;border:0;border-radius:11px;padding:8px 16px;font-weight:700;margin:0;width:auto}
 #tf .vs{margin:10px 12px 0;background:#f1f3f5;border-radius:12px;padding:6px 10px;max-height:80px;overflow:auto;font-size:21px;line-height:1.9;text-align:center;flex:none}
 #tf .vs span{display:inline-block;margin:0 1px}
-html.rot #tf .vs,#tf.low .vs{display:none}
 #tf .tabs{display:flex;gap:6px;padding:10px 12px 6px;flex:none}
 #tf .tabs button{flex:1;margin:0;padding:8px 4px;border:0;border-radius:10px;background:#eef0f2;color:#49515b;font-weight:700;font-size:.9rem}
 #tf .tabs button.on{background:#126e37;color:#fff}
 #tf .txt_{flex:1;overflow:auto;padding:2px 16px 14px;font-size:1.08rem;line-height:2;text-align:justify;overscroll-behavior:contain}
 #tf .txt_ p{margin:0 0 6px}#tf .txt_ q{quotes:none;color:#126e37;font-weight:700}#tf .txt_ small{display:block;color:#66707a;font-weight:700;text-align:center}
 #tf .src{border-top:1px solid #d2d6da;padding:6px 16px calc(6px + env(safe-area-inset-bottom));font-size:.7rem;color:#66707a;flex:none}
-@media (orientation:landscape) and (max-height:520px){#tf .vs{display:none}#tf .box{top:8px}}
+/* 63: tabs in the chosen reading font, one button swaps the two fonts */
+#tf .tabs button{font-family:tf1,serif;font-size:19px;font-weight:400;line-height:1.4;height:42px;padding:3px 2px}
+#tf.f2 .tabs button{font-family:tf2,tf1,serif;font-size:18px}
+#tf .tabs button.fb{flex:0 0 68px;background:#fff;color:#126e37;border:2px solid #126e37}
+#tf .txt_{font-family:tf1,serif;font-size:22px;line-height:2.05}
+#tf.f2 .txt_{font-family:tf2,tf1,serif;font-size:21px}
+@media (orientation:landscape) and (max-height:520px){
+html #tf .box{top:6px;max-width:none;left:8px;right:8px;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto minmax(0,1fr) auto;align-items:center}
+html #tf .hdr{display:contents}html #tf .hdr b{grid-area:1/1;padding:0 14px;white-space:nowrap}html #tf .hdr button{grid-area:1/3;margin:0 12px}
+html #tf .tabs{grid-area:1/2;justify-content:center;padding:6px 0}html #tf .tabs button{flex:0 1 96px;height:38px;padding:2px}html #tf .tabs button.fb{flex:0 0 66px}
+html #tf .vs{grid-area:2/1/3/4;margin:0 10px;padding:0 10px;font-size:19px;line-height:1.95;max-height:74px}
+html #tf .txt_{grid-area:3/1/4/4;align-self:stretch;margin-top:6px;padding:4px 16px;border-top:2px solid #126e37;line-height:1.9!important}
+html #tf .src{grid-area:4/1/5/4;padding:2px 16px;font-size:.6rem}
+}
+html.rot #tf .box{top:6px;max-width:none;left:8px;right:8px;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto minmax(0,1fr) auto;align-items:center}
+html.rot #tf .hdr{display:contents}html.rot #tf .hdr b{grid-area:1/1;padding:0 14px;white-space:nowrap}html.rot #tf .hdr button{grid-area:1/3;margin:0 12px}
+html.rot #tf .tabs{grid-area:1/2;justify-content:center;padding:6px 0}html.rot #tf .tabs button{flex:0 1 96px;height:38px;padding:2px}html.rot #tf .tabs button.fb{flex:0 0 66px}
+html.rot #tf .vs{grid-area:2/1/3/4;margin:0 10px;padding:0 10px;font-size:19px;line-height:1.95;max-height:74px}
+html.rot #tf .txt_{grid-area:3/1/4/4;align-self:stretch;margin-top:6px;padding:4px 16px;border-top:2px solid #126e37;line-height:1.9!important}
+html.rot #tf .src{grid-area:4/1/5/4;padding:2px 16px;font-size:.6rem}
 </style></head><body><main id="main0">
 <header><span style="flex:1"></span><button id="goto" aria-label="موضع وصولي"><svg viewBox="0 0 32 32"><path id="orn" d="M16 2l3.5 3.6 5-.4.9 4.9 4.3 2.6L27.500 16l2.200 3.300-4.300 2.600-.9 4.900-5-.4L16 30l-3.500-3.600-5 .4-.9-4.900-4.3-2.600L4.5 16 2.300 12.7l4.300-2.600.9-4.9 5 .4z"/><circle cx="16" cy="16" r="7"/></svg></button></header>
 <div class="sheet">
@@ -357,7 +375,7 @@ html.rot #tf .vs,#tf.low .vs{display:none}
 <div id="toast" hidden></div>
 <div id="pop" hidden><button></button><button>📖 تفسير</button></div>
 <input type="file" id="file" accept="audio/*,video/*" hidden>
-<div id="panel" hidden><b>الإعدادات - النسخة 62</b>
+<div id="panel" hidden><b>الإعدادات - النسخة 63</b>
 <label>لون الحركات<select data-k="hk"><option value="">أسود (الأصلي)</option><option value="#d11212">أحمر</option><option value="#12803a">أخضر</option><option value="#1557c0">أزرق</option></select></label>
 <label>لون أرقام الآيات<select data-k="num"><option value="#016a63">فيروزي</option><option value="#1d6b3a">أخضر</option></select></label>
 <label>اتجاه المصحف<select data-k="nav"><option value="v">عمودي (اسحب للأعلى)</option><option value="h">أفقي (صفحة صفحة)</option></select></label>
@@ -623,7 +641,7 @@ function openFind(){if(state!=="idle"){saved("أنهِ القراءة أولاً
 function closeFind(){if($("find").hidden)return;$("find").hidden=true;$("fq").blur();if(history.state&&history.state.find)history.back()}
 $("fq").oninput=()=>{shown=60;search();$("fl").scrollTop=0};
 $("srch").onclick=openFind;
-$("gear").innerHTML=ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100" style="stroke:#c9982e;stroke-width:2.600"/><circle cx="12" cy="12" r="6.600"/>')+'الإعدادات<i id="ver">62</i>';
+$("gear").innerHTML=ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100" style="stroke:#c9982e;stroke-width:2.600"/><circle cx="12" cy="12" r="6.600"/>')+'الإعدادات<i id="ver">63</i>';
 ["full","back","mk2","ab","zb","srch","rep2","gear"].forEach(i=>$("tools").append($(i)));$("main0").prepend($("tools"));
 /* while the search is open, any button of the tools row only closes it */
 $("tools").addEventListener("click",e=>{if(!$("find").hidden){e.stopPropagation();closeFind()}},true);
@@ -868,7 +886,7 @@ const hidePop=()=>$("pop").hidden=true;
 V.addEventListener("click",e=>{const s=e.target.closest("span.n[data-g]");if(!s||view!=="page"||state!=="idle"){hidePop();return}
  const g=+s.dataset.g,r=s.getBoundingClientRect(),p=$("pop"),b=p.firstElementChild,has=!!marked(g);
  b.textContent=has?"إلغاء":"حفظ";b.onclick=()=>{hidePop();unshade();has?unmark():setMark(g)};
- p.lastElementChild.onclick=()=>{hidePop();stopAuto();openTafsir(g)};p.hidden=false;const sw=ROT()?innerHeight:innerWidth;p.style.left=Math.min(sw-110,Math.max(110,r.left+r.width/2))+"px";p.style.top=Math.max(8,r.top-48)+"px"});
+ const inMushaf=document.body.classList.contains("full");p.lastElementChild.hidden=!inMushaf;p.lastElementChild.onclick=()=>{hidePop();stopAuto();openTafsir(g)};p.hidden=false;const sw=ROT()?innerHeight:innerWidth;p.style.left=Math.min(sw-(inMushaf?110:60),Math.max(inMushaf?110:60,r.left+r.width/2))+"px";p.style.top=Math.max(8,r.top-48)+"px"});
 V.addEventListener("scroll",hidePop,{passive:true});V.addEventListener("touchstart",hidePop,{passive:true});
 function go(g){if(state!=="idle")return;if(document.body.classList.contains("rep")&&repFromFull){repFromFull=false;page();full(true)}mode=2;$("t2").className="on";$("t3").className="";select(g,"s");locate(g);shadeAyah(g)}
 let shadeT=0;function unshade(){clearTimeout(shadeT);shadeG=null;paintShade();$("shade").textContent=""}
@@ -1070,7 +1088,7 @@ $("gear").onclick=()=>{if(state!=="idle")return;paintDots();checkUpdate();$("pan
 addEventListener("popstate",closePanel);
 $("try").onclick=()=>{wake();buzz()};
 /* 60: the app asks version.json whether a newer release exists; the title of the settings is the button */
-const VER=62,UPD={n:0,state:"",busy:false,t:0};
+const VER=63,UPD={n:0,state:"",busy:false,t:0};
 const updEl=()=>$("panel").querySelector(".hd b");
 function paintUpd(){const b=updEl();if(!b)return;const st=UPD.state||(UPD.n>VER?"new":"");b.className=st;
  b.querySelector("span").textContent={"":"الإعدادات - النسخة "+VER,new:"اضغط للتحديث",run:"جارٍ التحديث",look:"الإعدادات - النسخة "+VER,ok:"✓ عندك آخر نسخة",off:"لا يوجد اتصال",wait:"حاول بعد دقائق"}[st]}
@@ -1132,15 +1150,18 @@ try{if(sessionStorage.getItem("fajrUpdated")){sessionStorage.removeItem("fajrUpd
  V.addEventListener("scroll",()=>{if(view==="page"&&LAND.matches===wasLand&&Date.now()>hold)keep=topVerse()},{passive:true});
  LAND.addEventListener("change",()=>{const g=here();wasLand=LAND.matches;H.classList.remove("rot");if(document.body.classList.contains("full"))relay(g)})}
 /* 62: three tafsirs, one small file per surah, kept on the phone after the first time */
-const TF=[["m","التفسير الميسر","التفسير الميسر، نخبة من العلماء — مجمع الملك فهد لطباعة المصحف الشريف"],
+const TF=[["m","الميسر","التفسير الميسر، نخبة من العلماء — مجمع الملك فهد لطباعة المصحف الشريف"],
  ["s","السعدي","تيسير الكريم الرحمن — الشيخ عبد الرحمن السعدي"],["k","ابن كثير","تفسير القرآن العظيم — الحافظ ابن كثير (بلا حواشي المحقق)"]];
+{const b=/^https?:$/.test(location.protocol)?"fonts/":"https://yoyoxxxx94-cloud.github.io/quran-al-fajr/fonts/",f=(n,u,r)=>"@font-face{font-family:"+n+";src:url("+b+u+");font-display:swap"+(r?";unicode-range:"+r:"")+"}";
+ /* the digits of the second font are ornaments, so its numbers come from the first */
+ document.head.append(Object.assign(document.createElement("style"),{textContent:f("tf1","tf1.ttf")+f("tf2","tf2.ttf","U+0020-065F,U+066A-10FFFF")+f("tf2","tf1.ttf","U+0660-0669")}))}
 const TFBASE=/^https?:$/.test(location.protocol)?"tafsir/":"https://yoyoxxxx94-cloud.github.io/quran-al-fajr/tafsir/",TFCACHE="fajr-tafsir",tfMem={};
 async function tfGet(k,n){const u=TFBASE+k+"/"+n+".json?v=1";if(tfMem[u])return tfMem[u];
  let c=null;try{c=await caches.open(TFCACHE);const hit=await c.match(u);if(hit)return tfMem[u]=await hit.json()}catch(e){}
  const r=await fetch(u);if(!r.ok)throw 0;const copy=r.clone(),d=await r.json();try{if(c)await c.put(u,copy)}catch(e){}return tfMem[u]=d}
 function openTafsir(g){const v=VS[g];$("tf")?.remove();
  const d=document.createElement("div");d.id="tf";
- d.innerHTML='<div class="box" role="dialog" aria-label="تفسير"><div class="hdr"><b></b><button type="button">✕ إغلاق</button></div><div class="vs"></div><div class="tabs">'+TF.map(t=>'<button type="button" data-t="'+t[0]+'">'+t[1]+'</button>').join("")+'</div><div class="txt_"></div><div class="src"></div></div>';
+ d.innerHTML='<div class="box" role="dialog" aria-label="تفسير"><div class="hdr"><b></b><button type="button">✕ إغلاق</button></div><div class="vs"></div><div class="tabs">'+TF.map(t=>'<button type="button" data-t="'+t[0]+'">'+t[1]+'</button>').join("")+'<button type="button" class="fb"></button>'+'</div><div class="txt_"></div><div class="src"></div></div>';
  d.querySelector(".hdr b").textContent=v.s.name+" · آية "+ar(v.a);
  const vs=d.querySelector(".vs");V.querySelectorAll('span.w[data-g="'+g+'"]').forEach(w=>{const x=document.createElement("span");x.textContent=w.textContent;x.style.fontFamily=w.style.fontFamily;vs.append(x," ")});
  document.body.append(d);
@@ -1148,14 +1169,16 @@ function openTafsir(g){const v=VS[g];$("tf")?.remove();
  d.querySelector(".hdr button").onclick=close;d.onclick=e=>{if(e.target===d)close()};
  try{history.pushState({tf:1},"")}catch(e){}
  const box=d.querySelector(".txt_");let want="";
- const show=async k=>{const T=TF.find(t=>t[0]===k)||TF[0];want=T[0];S.tf=want;store();
-  d.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===want));d.querySelector(".src").textContent=T[2];box.textContent="جارٍ التحميل…";box.scrollTop=0;
+ const show=async k=>{const T=TF.find(t=>t[0]===k)||TF[0];want=T[0];
+  d.querySelectorAll(".tabs [data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===want));d.querySelector(".src").textContent=T[2];box.textContent="جارٍ التحميل…";box.scrollTop=0;
   let data;try{data=await tfGet(want,v.s.id)}catch(e){if(want===T[0])box.textContent="تعذّر التحميل. تأكد من الإنترنت ثم أعد المحاولة.";return}
   if(want!==T[0]||!d.isConnected)return;box.textContent="";
   const n=data.i[v.a-1],first=data.i.indexOf(n),last=data.i.lastIndexOf(n);
   if(last>first){const h=document.createElement("small");h.textContent="تفسير الآيات "+ar(first+1)+" – "+ar(last+1)+" معًا";box.append(h)}
   data.t[n].split("\n").forEach(line=>{const p=document.createElement("p");line.split(/(﴿[^﴿﴾]*﴾)/).forEach(x=>{if(!x)return;if(x[0]==="﴿"){const q=document.createElement("q");q.textContent=x;p.append(q)}else p.append(x)});box.append(p)})};
- d.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>show(b.dataset.t));show(S.tf||"m")}
+ d.querySelectorAll(".tabs [data-t]").forEach(b=>b.onclick=()=>show(b.dataset.t));
+ const fb=d.querySelector(".fb"),font=k=>{d.className="f"+k;fb.textContent="خط "+ar(k)};
+ fb.onclick=()=>{S.tff=+S.tff===2?1:2;store();font(S.tff)};font(+S.tff===2?2:1);show("m")}
 {const b=document.createElement("button");b.id="tfall";b.type="button";b.textContent="⬇ تحميل التفاسير كاملة (بلا نت)";let busy=false;
  b.onclick=async()=>{if(busy)return;busy=true;const q=[];TF.forEach(t=>SUR.forEach(u=>q.push([t[0],u.id])));let done=0,bad=0,at=0;const all=q.length;
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
