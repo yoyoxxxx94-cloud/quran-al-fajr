@@ -280,6 +280,18 @@ body.qrep:not(.full) #main0 #tools>#back{display:flex!important}
 #panel #dots p{text-align:center;background:#fff;border:1.5px solid #d2d6da;border-radius:12px;padding:8px;margin:8px 0;color:inherit}
 #dots em{display:block;font-style:normal;font-family:Amiri,serif;font-size:1.4rem;color:#111;background:#6e7d8c26;border-radius:6px;margin-top:4px;line-height:2}
 #dots em i{display:inline-flex;width:28px;height:28px;border-radius:50%;align-items:center;justify-content:center;font-style:normal;font:700 .8rem sans-serif;vertical-align:middle}
+/* 61: the mushaf sideways, and the button that turns the screen */
+html body #tools>button#rot{display:none!important}html body.full #tools>button#rot{display:flex!important;flex-direction:column;align-items:center}
+html body #tools>button#rot svg{fill:none;stroke:#49515b;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (orientation:landscape) and (max-height:520px){
+html body.full #tools{position:fixed!important;top:0;left:0;right:0;height:calc(70px + env(safe-area-inset-top))!important;padding:calc(2px + env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left))!important;box-sizing:border-box;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:6px!important;z-index:2}
+html body.full #tools>button{display:none!important}
+html body.full #tools>#mk2,html body.full #tools>#ab,html body.full #tools>#rot{display:flex!important;flex-direction:column;align-items:center;flex:none!important;width:52px!important}
+html body.full #tools>#ab{margin-right:auto!important}
+html body.full #nav{position:fixed!important;top:calc(6px + env(safe-area-inset-top));right:calc(68px + env(safe-area-inset-right));left:calc(122px + env(safe-area-inset-left));margin:0!important;padding:0!important;z-index:3;height:52px}
+body.full #card{padding:calc(70px + env(safe-area-inset-top)) env(safe-area-inset-right) 0 env(safe-area-inset-left)!important;box-sizing:border-box}
+body.full #toast{bottom:14px}
+}
 </style></head><body><main id="main0">
 <header><span style="flex:1"></span><button id="goto" aria-label="موضع وصولي"><svg viewBox="0 0 32 32"><path id="orn" d="M16 2l3.5 3.6 5-.4.9 4.9 4.3 2.6L27.500 16l2.200 3.300-4.300 2.600-.9 4.900-5-.4L16 30l-3.500-3.600-5 .4-.9-4.900-4.3-2.600L4.5 16 2.300 12.7l4.300-2.600.9-4.9 5 .4z"/><circle cx="16" cy="16" r="7"/></svg></button></header>
 <div class="sheet">
@@ -298,7 +310,7 @@ body.qrep:not(.full) #main0 #tools>#back{display:flex!important}
 <div id="toast" hidden></div>
 <div id="pop" hidden><button></button></div>
 <input type="file" id="file" accept="audio/*,video/*" hidden>
-<div id="panel" hidden><b>الإعدادات - النسخة 60</b>
+<div id="panel" hidden><b>الإعدادات - النسخة 61</b>
 <label>لون الحركات<select data-k="hk"><option value="">أسود (الأصلي)</option><option value="#d11212">أحمر</option><option value="#12803a">أخضر</option><option value="#1557c0">أزرق</option></select></label>
 <label>لون أرقام الآيات<select data-k="num"><option value="#016a63">فيروزي</option><option value="#1d6b3a">أخضر</option></select></label>
 <label>اتجاه المصحف<select data-k="nav"><option value="v">عمودي (اسحب للأعلى)</option><option value="h">أفقي (صفحة صفحة)</option></select></label>
@@ -357,7 +369,7 @@ function sync(){const v=VS[g1],s=v.s;$("surah").value=s.id;$("juz").value=juzOf(
  for(let i=v.a;i<=s.n;i++)to.push([i,"إلى "+ar(i)]);
  fill($("to"),to,end==="n"?VS[g2].a:end)}
 function aim(a,e,b){g1=a;end=e;const s=VS[a].s;g2=e==="s"?s.start+s.n-1:e==="j"?(juzOf(a)<29?JZ[juzOf(a)+1]-1:VS.length-1):b;setWords();sync()}
-function select(a,e,b){aim(a,e,b);pg=VS[a].pg;page();if(view==="page"&&(S.nav==="v"||zoom)){const h=VS[a].a===1&&V.querySelector('.sh[data-s="'+VS[a].s.id+'"]');if(h){V.scrollTop+=h.getBoundingClientRect().top-V.getBoundingClientRect().top;info()}else locate(a)}}
+function select(a,e,b){aim(a,e,b);pg=VS[a].pg;page();if(view==="page"&&(NAV()==="v"||zoom)){const h=VS[a].a===1&&V.querySelector('.sh[data-s="'+VS[a].s.id+'"]');if(h){V.scrollTop+=h.getBoundingClientRect().top-V.getBoundingClientRect().top;info()}else locate(a)}}
 $("surah").onchange=e=>select(SUR[e.target.value-1].start,"s");
 $("juz").onchange=e=>select(JZ[+e.target.value],"j");
 $("from").onchange=e=>{const a=VS[g1].s.start+ +e.target.value-1;if(end==="n")select(a,"n",Math.max(a,g2));else select(a,end==="j"&&juzOf(a)===juzOf(g1)?"j":"s")};
@@ -414,14 +426,15 @@ function fitSec(sec){if(zoom){if(zoom>maxZoom())zoom=maxZoom();sec.style.fontSiz
  sec.style.minHeight="0";
  const rows=[...sec.querySelectorAll(".ln")];sec.style.fontSize="30px";rows.forEach(r=>r.classList.remove("full"));
  const widths=rows.map(r=>[...r.children].reduce((a,c)=>a+c.getBoundingClientRect().width+(sec.classList.contains("txt")?6:0),0)),max=Math.max(1,...widths);
- const W=V.clientWidth-24,Hh=V.clientHeight,tall=S.nav==="h";let size=Math.min(30*W/max,34);if(tall)size=Math.min(size,30*(Hh-10)/(sec.offsetHeight-10));
+ const W=V.clientWidth-24,Hh=V.clientHeight,tall=NAV()==="h";let size=Math.min(30*W/max,land()?W*(sec.classList.contains("txt")?.06:KLAND):34);if(tall)size=Math.min(size,30*(Hh-10)/(sec.offsetHeight-10));
  sec.style.fontSize=size+"px";while(size>8&&((tall&&sec.offsetHeight>Hh)||rows.some(r=>r.scrollWidth>r.clientWidth+1)))sec.style.fontSize=(size-=.5)+"px";
  rows.forEach((r,i)=>{if(widths[i]>max*.82)r.classList.add("full")});sec.style.minHeight="";
  if(+sec.dataset.p===pg)baseSize=size}
 const fitOne=fitSec;fitSec=sec=>{sec.querySelectorAll(".shd").forEach(e=>e.remove());fitOne(sec);if(sec.querySelector(".mk"))centerMarks();paintShade()};
-const MAXR=0.114;
+const MAXR=0.114,KLAND=.061;
 /* four sizes: 0 = the printed page, 1..3 = font size as a share of the mushaf width */
-const R=[0,.072,.091,MAXR],px=k=>k?Math.round(V.clientWidth*R[k]):0;
+const R=[0,.072,.091,MAXR],px=k=>k&&!land()?Math.round(V.clientWidth*R[k]):0;
+const LAND=matchMedia("(orientation:landscape) and (max-height:520px)"),land=()=>LAND.matches&&document.body.classList.contains("full"),NAV=()=>land()?"v":S.nav;
 const secs=()=>[...V.querySelectorAll("section.pg")],secOf=p=>V.querySelector('section[data-p="'+p+'"]');
 function topVerse(){const top=V.getBoundingClientRect().top+12;for(const x of V.querySelectorAll("span[data-g]"))if(x.getBoundingClientRect().bottom>top)return +x.dataset.g;return D.pv[pg-1]}
 function pageIcon(p){const R=p%2===1,P=(d,f)=>'<path d="'+d+'" fill="'+f+'" stroke="#333" stroke-width="1.8" stroke-linejoin="round"/>';
@@ -430,24 +443,24 @@ function pageIcon(p){const R=p%2===1,P=(d,f)=>'<path d="'+d+'" fill="'+f+'" stro
 function info(){const g=topVerse(),v=VS[g];$("sname").textContent=ar(v.s.id)+" - "+v.s.name;if($("spage").dataset.p!==String(v.pg)){$("spage").dataset.p=v.pg;$("spage").innerHTML=pageIcon(v.pg)}$("sjuz").textContent="جزء "+ar(juzOf(g)+1)}
 let infoQ=0;
 const infoSoon=()=>{if(!infoQ)infoQ=requestAnimationFrame(()=>{infoQ=0;if(view==="page")info()})};
-function draw(){view="page";V.textContent="";V.style.fontSize="";V.style.paddingTop="";V.className="pages"+(S.nav==="v"?" vert":"");
- const ps=S.nav==="v"?[pg-1,pg,pg+1].filter(p=>p>=1&&p<=604):[pg];
+function draw(){view="page";V.textContent="";V.style.fontSize="";V.style.paddingTop="";V.className="pages"+(NAV()==="v"?" vert":"");
+ const ps=NAV()==="v"?[pg-1,pg,pg+1].filter(p=>p>=1&&p<=604):[pg];
  ps.forEach(p=>{const s=buildPage(p);V.append(s);fitSec(s)});
- if(S.nav==="v"){let last=ps[ps.length-1];while(last<604&&V.scrollHeight-secOf(pg).offsetTop<V.clientHeight){const s=buildPage(++last);V.append(s);fitSec(s)}}
- V.scrollTop=S.nav==="v"?secOf(pg).offsetTop:0;$("nav").hidden=false;info();paint()}
+ if(NAV()==="v"){let last=ps[ps.length-1];while(last<604&&V.scrollHeight-secOf(pg).offsetTop<V.clientHeight){const s=buildPage(++last);V.append(s);fitSec(s)}}
+ V.scrollTop=NAV()==="v"?secOf(pg).offsetTop:0;$("nav").hidden=false;info();paint()}
 function fit(){if(view!=="page")return;if(V.clientWidth)zoom=px(S.level);const k=secOf(pg),d=k?V.scrollTop-k.offsetTop:0;secs().forEach(fitSec);if(k)V.scrollTop=k.offsetTop+d}
 function paint(){const p=paintState;if(!p)return;V.querySelectorAll("span.w[data-g]").forEach(s=>{const i=offs[s.dataset.g]+ +s.dataset.j-base;const c=i<0||i>=words.length?"":p.read[i]?"ok":p.open.has(i)?"bad":"";s.classList.remove("ok","bad");if(c)s.classList.add(c)})}
 function reveal(s){if(!s)return;const a=s.getBoundingClientRect(),b=V.getBoundingClientRect();if(a.top<b.top+b.height*.12||a.bottom>b.top+b.height*.8)V.scrollTop+=a.top-b.top-b.height*.4}
 function locate(g){reveal(V.querySelector('span[data-g="'+g+'"]'))}
 function follows(i){i=Math.min(i,words.length-1);const w=words[i];if(!secOf(w.pg)){pg=w.pg;draw()}else paint();
- if(S.nav==="v"||zoom)reveal(V.querySelector('span[data-g="'+w.g+'"][data-j="'+(i+base-offs[w.g])+'"]'))}
+ if(NAV()==="v"||zoom)reveal(V.querySelector('span[data-g="'+w.g+'"][data-j="'+(i+base-offs[w.g])+'"]'))}
 /* redraw everything, or only page p when its font arrives */
 function redraw(p){if(view==="hint"&&hintLast){hint(hintLast);return}if(view!=="page")return;
  if(!p){const k=secOf(pg),d=k?V.scrollTop-k.offsetTop:0;draw();if(k)V.scrollTop=secOf(pg).offsetTop+d;return}
- const old=secOf(p);if(!old)return;const above=old.offsetTop<V.scrollTop,h=old.offsetHeight,s=buildPage(p);old.replaceWith(s);fitSec(s);if(above&&S.nav==="v")V.scrollTop+=s.offsetHeight-h;paint()}
+ const old=secOf(p);if(!old)return;const above=old.offsetTop<V.scrollTop,h=old.offsetHeight,s=buildPage(p);old.replaceWith(s);fitSec(s);if(above&&NAV()==="v")V.scrollTop+=s.offsetHeight-h;paint()}
 function msg(m,sub){view="msg";V.textContent="";V.className="";V.style.paddingTop="5px";V.style.fontSize="";const d=el("div","msg",m);if(sub)d.append(el("small","",sub));V.append(d)}
 /* vertical direction: keep a few pages around the one on screen */
-function scrolled(){if(view!=="page"||S.nav!=="v")return;let a=secs();if(!a.length)return;
+function scrolled(){if(view!=="page"||NAV()!=="v")return;let a=secs();if(!a.length)return;
  const first=+a[0].dataset.p,last=+a[a.length-1].dataset.p;
  if(last<604&&V.scrollTop+2.5*V.clientHeight>V.scrollHeight){const s=buildPage(last+1);V.append(s);fitSec(s);paint();a=secs();if(a.length>7){const h=a[1].offsetTop-a[0].offsetTop;a[0].remove();V.scrollTop-=h}}
  else if(first>1&&V.scrollTop<1.5*V.clientHeight){const s=buildPage(first-1),before=V.scrollHeight;V.prepend(s);fitSec(s);V.scrollTop+=V.scrollHeight-before;paint();a=secs();if(a.length>7)a[a.length-1].remove()}
@@ -512,7 +525,7 @@ let speed=0,raf=0,last=0,carry=0,lock_=null;
 const PAGE_SECONDS=[0,120,75,45];
 function arrows(){const c=speed?"#1d6b3a":"#8aa596",ys=speed<2?[17]:speed===2?[12,22]:[8,17,26];
  $("ab").innerHTML='<svg viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="9" fill="'+(speed?"#e3f2e6":"none")+'" stroke="'+c+'" stroke-width="1.6"/>'+ys.map(y=>'<path d="M11 '+y+'l9 8l9-8" fill="none" stroke="'+c+'" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>').join("")+'</svg>';
- $("ab").hidden=S.nav!=="v";$("ab").classList.toggle("on",!!speed)}
+ $("ab").hidden=NAV()!=="v";$("ab").classList.toggle("on",!!speed)}
 function stopAuto(){if(raf)cancelAnimationFrame(raf);raf=0;speed=0;carry=0;if(lock_){lock_.release().catch(()=>{});lock_=null}arrows()}
 function tick(t){const sec=secOf(pg);if(!speed||view!=="page"||state!=="idle"||!sec){stopAuto();return}
  const dt=Math.min(.1,(t-last)/1000);last=t;carry+=sec.offsetHeight/PAGE_SECONDS[speed]*dt;
@@ -560,7 +573,7 @@ function openFind(){if(state!=="idle"){saved("أنهِ القراءة أولاً
 function closeFind(){if($("find").hidden)return;$("find").hidden=true;$("fq").blur();if(history.state&&history.state.find)history.back()}
 $("fq").oninput=()=>{shown=60;search();$("fl").scrollTop=0};
 $("srch").onclick=openFind;
-$("gear").innerHTML=ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100" style="stroke:#c9982e;stroke-width:2.600"/><circle cx="12" cy="12" r="6.600"/>')+'الإعدادات<i id="ver">60</i>';
+$("gear").innerHTML=ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100" style="stroke:#c9982e;stroke-width:2.600"/><circle cx="12" cy="12" r="6.600"/>')+'الإعدادات<i id="ver">61</i>';
 ["full","back","mk2","ab","zb","srch","rep2","gear"].forEach(i=>$("tools").append($(i)));$("main0").prepend($("tools"));
 /* while the search is open, any button of the tools row only closes it */
 $("tools").addEventListener("click",e=>{if(!$("find").hidden){e.stopPropagation();closeFind()}},true);
@@ -587,7 +600,7 @@ V.addEventListener("touchstart",e=>{if(e.touches.length===2&&(view==="page"||vie
 V.addEventListener("touchmove",e=>{if(!pinch||e.touches.length!==2)return;e.preventDefault();const t=e.touches,z=pinch.s*gap(t)/pinch.d,cx=(t[0].clientX+t[1].clientX)/2,cy=(t[0].clientY+t[1].clientY)/2;
  cancelAnimationFrame(queued);queued=requestAnimationFrame(()=>setZoom(z,cx,cy))},{passive:false});
 V.addEventListener("touchend",e=>{if(pinch){if(e.touches.length<2){pinch=null;store();if(state==="rec")update()}swipe=null;return}
- if(!swipe||view!=="page"||S.nav!=="h")return;const dx=e.changedTouches[0].clientX-swipe.x,dy=e.changedTouches[0].clientY-swipe.y;
+ if(!swipe||view!=="page"||NAV()!=="h")return;const dx=e.changedTouches[0].clientX-swipe.x,dy=e.changedTouches[0].clientY-swipe.y;
  if(Date.now()-swipe.t<800&&Math.abs(dx)>50&&Math.abs(dx)>1.7*Math.abs(dy))turn(dx>0?1:-1);swipe=null},{passive:true});
 V.addEventListener("touchcancel",()=>{pinch=swipe=null},{passive:true});
 V.addEventListener("scroll",()=>{scrolled();infoSoon()},{passive:true});
@@ -970,7 +983,7 @@ function start(){offline=S.engine==="off";
 /* common start of a reading, live or from a file */
 function begin(){noEnd();stopAuto();hidePop();wake();text="";failed="";warned=new Set();open=new Set();note("");energy=0;hintLast=null;setWords();
  state="rec";lock();H.firstChild.textContent="";H.hidden=mode===3;say("");mic.textContent=mode===3?"✔ أنهيت":"أنهيت";
- if(mode===2){paintState={read:[],open};pg=VS[g1].pg;draw();if(S.nav==="v"||zoom)locate(g1)}else{paintState=null;msg("الآيات مخفية","اقرأ من حفظك بصوت مسموع");$("nav").hidden=true}}
+ if(mode===2){paintState={read:[],open};pg=VS[g1].pg;draw();if(NAV()==="v"||zoom)locate(g1)}else{paintState=null;msg("الآيات مخفية","اقرأ من حفظك بصوت مسموع");$("nav").hidden=true}}
 function stop(){clearTimeout(settle);if(state!=="rec")return;state="busy";note("");lock();say("لحظة…");wave();
  if(offline){if(close){close();close=null}flush();say(pending?"يحلل القراءة… بقي "+ar(pending):"");if(!pending)result();return}
  timer=setTimeout(done,2000);try{sr.stop()}catch(e){done()}}
@@ -998,7 +1011,7 @@ function wake(){try{actx=actx||new AudioContext();actx.resume()}catch(e){}}
 /* settings are saved on every change; the app button and the phone's back button both close them */
 let toastTimer=0;
 function saved(m){$("toast").textContent=typeof m==="string"?m:"تم الحفظ ✓";$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,1800)}
-function closePanel(){if($("panel").hidden)return;$("panel").hidden=true;store();apply();page();if(view==="page"&&(S.nav==="v"||zoom))locate(g1);saved()}
+function closePanel(){if($("panel").hidden)return;$("panel").hidden=true;store();apply();page();if(view==="page"&&(NAV()==="v"||zoom))locate(g1);saved()}
 function dotBox(){const d=document.createElement("div");d.id="dots";
  d.innerHTML='<b>لون دائرة رقم الآية</b><div class="row">'+DOTS.map(c=>'<button type="button" data-c="'+c[0]+'"><i style="background:'+c[0]+';color:'+c[2]+'">٢٤</i><span>'+c[1]+'</span></button>').join("")+'</div><p>هكذا تظهر في المصحف<br><em>أُعِدَّتْ لِلْكَٰفِرِينَ <i>٢٤</i></em></p>';
  d.querySelectorAll("button").forEach(b=>b.onclick=()=>{S.dot=b.dataset.c;store();apply();paintDots();paintMarks()});return d}
@@ -1007,7 +1020,7 @@ $("gear").onclick=()=>{if(state!=="idle")return;paintDots();checkUpdate();$("pan
 addEventListener("popstate",closePanel);
 $("try").onclick=()=>{wake();buzz()};
 /* 60: the app asks version.json whether a newer release exists; the title of the settings is the button */
-const VER=60,UPD={n:0,state:"",busy:false,t:0};
+const VER=61,UPD={n:0,state:"",busy:false,t:0};
 const updEl=()=>$("panel").querySelector(".hd b");
 function paintUpd(){const b=updEl();if(!b)return;const st=UPD.state||(UPD.n>VER?"new":"");b.className=st;
  b.querySelector("span").textContent={"":"الإعدادات - النسخة "+VER,new:"اضغط للتحديث",run:"جارٍ التحديث",look:"الإعدادات - النسخة "+VER,ok:"✓ عندك آخر نسخة",off:"لا يوجد اتصال",wait:"حاول بعد دقائق"}[st]}
@@ -1043,5 +1056,24 @@ document.fonts&&document.fonts.ready.then(()=>fit());
 {const b=updEl();b.innerHTML='<span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M19.5 2.8v4.4h-4.4"/></svg>';b.setAttribute("role","button");b.tabIndex=0;b.onclick=pressUpdate;paintUpd()}
 checkUpdate();document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpdate()});
 try{if(sessionStorage.getItem("fajrUpdated")){sessionStorage.removeItem("fajrUpdated");saved("تم التحديث إلى النسخة "+VER)}}catch(e){}
+/* 61: turning. The browser allows a lock only in full screen; a second press gives back what was before */
+{let locked=false,wasLand=LAND.matches,keep=null,hold=0;
+ const O=screen.orientation,can=!!(O&&O.lock&&document.documentElement.requestFullscreen);
+ const release=()=>{if(!locked)return;locked=false;try{O.unlock()}catch(e){}if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})};
+ if(can){const b=document.createElement("button");b.id="rot";b.setAttribute("aria-label","قلب الشاشة");
+  b.innerHTML='<svg viewBox="0 0 32 32"><rect x="11" y="7" width="10" height="18" rx="2.5"/><path d="M5 21a12 12 0 0 1 2-13"/><path d="M3.500 9.500L7.300 7.600l1.200 4"/><path d="M27 11a12 12 0 0 1-2 13"/><path d="M28.500 22.500l-3.800 1.900-1.200-4"/></svg>قلب';
+  b.onclick=async()=>{if(locked){release();return}
+   const to=LAND.matches||innerWidth>innerHeight?"portrait":"landscape";
+   try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();await O.lock(to);locked=true}
+   catch(e){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});saved("لف الجوال بيدك")}};
+  $("tools").append(b)}
+ document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)locked=false});
+ new MutationObserver(()=>{if(!document.body.classList.contains("full"))release()}).observe(document.body,{attributes:true,attributeFilter:["class"]});
+ /* the verse at the top stays at the top when the screen turns */
+ V.addEventListener("scroll",()=>{if(view==="page"&&LAND.matches===wasLand&&Date.now()>hold)keep=topVerse()},{passive:true});
+ LAND.addEventListener("change",()=>{const g=keep??(view==="page"?topVerse():null);wasLand=LAND.matches;hold=Date.now()+900;
+  if(!document.body.classList.contains("full")||view!=="page")return;stopAuto();hidePop();
+  setTimeout(()=>{zoom=px(S.level);if(g!=null)pg=VS[g].pg;draw();plaque();
+   const w=g!=null&&V.querySelector('span[data-g="'+g+'"]');if(w)V.scrollTop+=w.getBoundingClientRect().top-V.getBoundingClientRect().top-6;keep=g;hold=Date.now()+600},120)})}
 </script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
 </body></html>
