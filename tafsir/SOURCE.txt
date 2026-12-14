@@ -1,4 +1,7 @@
-نصوص التفاسير من مشروع spa5k/tafsir_api (commit 311a038، رخصة المشروع MIT) ومصدره qul.tarteel.ai و quran.com.
+مصادر التفاسير
+- الميسر (m): ملف مطوري مجمع الملك فهد، tafseerMouaser_v03 (الإصدار 3.0، 2020-12-15)، نسخة منقولة في github.com/meshawi/Tdbr-AI-Hackathon؛ حُذف رقم الآية في أول كل نص ووسم span.
+- السعدي (s): github.com/OpenITI/1400AH (النص المرقّم، مصدره altafsir.com)، طوبق في مواضع على طبعة اللويحق في المكتبة الشاملة (الكتاب 42)؛ ضُبطت الآيات المنقولة من النص السابق؛ ونُبّه على الآيات التي لا تفسير لها.
+- ابن كثير (k) وضبط الآيات المنقولة: spa5k/tafsir_api (commit 311a038، رخصة MIT) ومصدره qul.tarteel.ai و quran.com.
 
 MIT License
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>قرآن الفجر</title>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>قرآن الفجر</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f1f3f5"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="قرآن الفجر">
 
 <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Scheherazade+New&family=Tajawal:wght@400;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -284,7 +284,7 @@ body.qrep:not(.full) #main0 #tools>#back{display:flex!important}
 html body #tools>button#rot{display:none!important}html body.full #tools>button#rot{display:flex!important;flex-direction:column;align-items:center}
 html body #tools>button#rot svg{fill:none;stroke:#49515b;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media (orientation:portrait),(min-height:521px){
-html:not(.rot) body.full #tools{justify-content:space-between!important;gap:0!important;padding:4px 8px!important;height:66px!important;box-sizing:border-box}
+html:not(.rot) body.full #tools{justify-content:space-between!important;gap:0!important;padding:calc(4px + env(safe-area-inset-top)) 8px 4px!important;height:calc(66px + env(safe-area-inset-top))!important;box-sizing:border-box}
 html:not(.rot) body.full #tools>button,html:not(.rot) body.full #tools>button#rot{width:39px!important;min-width:39px!important;flex:0 0 39px!important;margin:0!important;padding:0!important;font-size:8.5px!important;line-height:1.15!important;overflow:visible!important;white-space:normal!important;text-align:center}
 html:not(.rot) body.full #tools>button>svg,html:not(.rot) body.full #tools>button>img,html:not(.rot) body.full #tools>button#rot>svg,html:not(.rot) body.full #tools>button#back>img,html:not(.rot) body.full #tools>#ab>svg,html:not(.rot) body.full #tools>#zb>svg,html:not(.rot) body.full #tools>#mk2>img,html:not(.rot) body.full #tools>#srch>svg{width:39px!important;min-width:0!important;max-width:39px!important;height:39px!important;margin:0 0 2px!important;border-radius:10px!important;box-sizing:border-box}
 html:not(.rot) body.full #tools>button#full{display:none!important}
@@ -357,6 +357,7 @@ html.rot #tf .tabs{grid-area:1/2;justify-content:center;padding:6px 0}html.rot #
 html.rot #tf .vs{grid-area:2/1/3/4;margin:0 10px;padding:0 10px;font-size:19px;line-height:1.95;max-height:74px}
 html.rot #tf .txt_{grid-area:3/1/4/4;align-self:stretch;margin-top:6px;padding:4px 16px;border-top:2px solid #126e37;line-height:1.9!important}
 html.rot #tf .src{grid-area:4/1/5/4;padding:2px 16px;font-size:.6rem}
+#tf .txt_ q.h{font-family:tfh,tf1,serif;font-weight:400}
 </style></head><body><main id="main0">
 <header><span style="flex:1"></span><button id="goto" aria-label="موضع وصولي"><svg viewBox="0 0 32 32"><path id="orn" d="M16 2l3.5 3.6 5-.4.9 4.9 4.3 2.6L27.500 16l2.200 3.300-4.300 2.600-.9 4.900-5-.4L16 30l-3.500-3.600-5 .4-.9-4.900-4.3-2.600L4.5 16 2.300 12.7l4.300-2.600.9-4.9 5 .4z"/><circle cx="16" cy="16" r="7"/></svg></button></header>
 <div class="sheet">
@@ -375,7 +376,7 @@ html.rot #tf .src{grid-area:4/1/5/4;padding:2px 16px;font-size:.6rem}
 <div id="toast" hidden></div>
 <div id="pop" hidden><button></button><button>📖 تفسير</button></div>
 <input type="file" id="file" accept="audio/*,video/*" hidden>
-<div id="panel" hidden><b>الإعدادات - النسخة 63</b>
+<div id="panel" hidden><b>الإعدادات - النسخة 64</b>
 <label>لون الحركات<select data-k="hk"><option value="">أسود (الأصلي)</option><option value="#d11212">أحمر</option><option value="#12803a">أخضر</option><option value="#1557c0">أزرق</option></select></label>
 <label>لون أرقام الآيات<select data-k="num"><option value="#016a63">فيروزي</option><option value="#1d6b3a">أخضر</option></select></label>
 <label>اتجاه المصحف<select data-k="nav"><option value="v">عمودي (اسحب للأعلى)</option><option value="h">أفقي (صفحة صفحة)</option></select></label>
@@ -641,7 +642,7 @@ function openFind(){if(state!=="idle"){saved("أنهِ القراءة أولاً
 function closeFind(){if($("find").hidden)return;$("find").hidden=true;$("fq").blur();if(history.state&&history.state.find)history.back()}
 $("fq").oninput=()=>{shown=60;search();$("fl").scrollTop=0};
 $("srch").onclick=openFind;
-$("gear").innerHTML=ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100" style="stroke:#c9982e;stroke-width:2.600"/><circle cx="12" cy="12" r="6.600"/>')+'الإعدادات<i id="ver">63</i>';
+$("gear").innerHTML=ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100" style="stroke:#c9982e;stroke-width:2.600"/><circle cx="12" cy="12" r="6.600"/>')+'الإعدادات<i id="ver">64</i>';
 ["full","back","mk2","ab","zb","srch","rep2","gear"].forEach(i=>$("tools").append($(i)));$("main0").prepend($("tools"));
 /* while the search is open, any button of the tools row only closes it */
 $("tools").addEventListener("click",e=>{if(!$("find").hidden){e.stopPropagation();closeFind()}},true);
@@ -1088,7 +1089,7 @@ $("gear").onclick=()=>{if(state!=="idle")return;paintDots();checkUpdate();$("pan
 addEventListener("popstate",closePanel);
 $("try").onclick=()=>{wake();buzz()};
 /* 60: the app asks version.json whether a newer release exists; the title of the settings is the button */
-const VER=63,UPD={n:0,state:"",busy:false,t:0};
+const VER=64,UPD={n:0,state:"",busy:false,t:0};
 const updEl=()=>$("panel").querySelector(".hd b");
 function paintUpd(){const b=updEl();if(!b)return;const st=UPD.state||(UPD.n>VER?"new":"");b.className=st;
  b.querySelector("span").textContent={"":"الإعدادات - النسخة "+VER,new:"اضغط للتحديث",run:"جارٍ التحديث",look:"الإعدادات - النسخة "+VER,ok:"✓ عندك آخر نسخة",off:"لا يوجد اتصال",wait:"حاول بعد دقائق"}[st]}
@@ -1154,9 +1155,12 @@ const TF=[["m","الميسر","التفسير الميسر، نخبة من ال�
  ["s","السعدي","تيسير الكريم الرحمن — الشيخ عبد الرحمن السعدي"],["k","ابن كثير","تفسير القرآن العظيم — الحافظ ابن كثير (بلا حواشي المحقق)"]];
 {const b=/^https?:$/.test(location.protocol)?"fonts/":"https://yoyoxxxx94-cloud.github.io/quran-al-fajr/fonts/",f=(n,u,r)=>"@font-face{font-family:"+n+";src:url("+b+u+");font-display:swap"+(r?";unicode-range:"+r:"")+"}";
  /* the digits of the second font are ornaments, so its numbers come from the first */
- document.head.append(Object.assign(document.createElement("style"),{textContent:f("tf1","tf1.ttf")+f("tf2","tf2.ttf","U+0020-065F,U+066A-10FFFF")+f("tf2","tf1.ttf","U+0660-0669")}))}
+ document.head.append(Object.assign(document.createElement("style"),{textContent:f("tf1","tf1.ttf")+f("tf2","tf2.ttf","U+0020-065F,U+066A-10FFFF")+f("tf2","tf1.ttf","U+0660-0669")+f("tfh","tfh.ttf")}))}
 const TFBASE=/^https?:$/.test(location.protocol)?"tafsir/":"https://yoyoxxxx94-cloud.github.io/quran-al-fajr/tafsir/",TFCACHE="fajr-tafsir",tfMem={};
-async function tfGet(k,n){const u=TFBASE+k+"/"+n+".json?v=1";if(tfMem[u])return tfMem[u];
+/* 64: الميسر والسعدي تغيّر نصّاهما، فتُطلب ملفاتهما من جديد وتُمسح القديمة */
+const tfUrl=(k,n)=>TFBASE+k+"/"+n+".json?v="+(k==="k"?1:2);
+try{caches.open(TFCACHE).then(async c=>{for(const r of await c.keys())if(/\/[ms]\/\d+\.json\?v=1$/.test(r.url))c.delete(r)}).catch(()=>{})}catch(e){}
+async function tfGet(k,n){const u=tfUrl(k,n);if(tfMem[u])return tfMem[u];
  let c=null;try{c=await caches.open(TFCACHE);const hit=await c.match(u);if(hit)return tfMem[u]=await hit.json()}catch(e){}
  const r=await fetch(u);if(!r.ok)throw 0;const copy=r.clone(),d=await r.json();try{if(c)await c.put(u,copy)}catch(e){}return tfMem[u]=d}
 function openTafsir(g){const v=VS[g];$("tf")?.remove();
@@ -1175,14 +1179,14 @@ function openTafsir(g){const v=VS[g];$("tf")?.remove();
   if(want!==T[0]||!d.isConnected)return;box.textContent="";
   const n=data.i[v.a-1],first=data.i.indexOf(n),last=data.i.lastIndexOf(n);
   if(last>first){const h=document.createElement("small");h.textContent="تفسير الآيات "+ar(first+1)+" – "+ar(last+1)+" معًا";box.append(h)}
-  data.t[n].split("\n").forEach(line=>{const p=document.createElement("p");line.split(/(﴿[^﴿﴾]*﴾)/).forEach(x=>{if(!x)return;if(x[0]==="﴿"){const q=document.createElement("q");q.textContent=x;p.append(q)}else p.append(x)});box.append(p)})};
+  data.t[n].split("\n").forEach(line=>{const p=document.createElement("p");line.split(/(﴿[^﴿﴾]*﴾|ﵡ[^ﵡﵠ]*ﵠ)/).forEach(x=>{if(!x)return;if(x[0]==="﴿"||x[0]==="ﵡ"){const q=document.createElement("q");if(x[0]==="ﵡ")q.className="h";q.textContent=x;p.append(q)}else p.append(x)});box.append(p)})};
  d.querySelectorAll(".tabs [data-t]").forEach(b=>b.onclick=()=>show(b.dataset.t));
  const fb=d.querySelector(".fb"),font=k=>{d.className="f"+k;fb.textContent="خط "+ar(k)};
  fb.onclick=()=>{S.tff=+S.tff===2?1:2;store();font(S.tff)};font(+S.tff===2?2:1);show("m")}
 {const b=document.createElement("button");b.id="tfall";b.type="button";b.textContent="⬇ تحميل التفاسير كاملة (بلا نت)";let busy=false;
  b.onclick=async()=>{if(busy)return;busy=true;const q=[];TF.forEach(t=>SUR.forEach(u=>q.push([t[0],u.id])));let done=0,bad=0,at=0;const all=q.length;
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-  const work=async()=>{while(at<all){const [k,n]=q[at++];try{await tfGet(k,n);delete tfMem[TFBASE+k+"/"+n+".json?v=1"]}catch(e){bad++}b.textContent="جارٍ التحميل "+ar(Math.round(++done*100/all))+"٪"}};
+  const work=async()=>{while(at<all){const [k,n]=q[at++];try{await tfGet(k,n);delete tfMem[tfUrl(k,n)]}catch(e){bad++}b.textContent="جارٍ التحميل "+ar(Math.round(++done*100/all))+"٪"}};
   await Promise.all([work(),work(),work(),work()]);busy=false;b.textContent=bad?"لم يكتمل، اضغط للمحاولة":"✓ التفاسير محمّلة"};
  $("panel").querySelector('[data-k="font"]').closest("label").after(b)}
 </script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>

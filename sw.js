@@ -1,6 +1,6 @@
 // the app opens from the saved copy at once and fetches the newer one for next time. Fonts: saved once.
 const APP="fajr-app",FONTS="fajr-fonts";
-self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(APP).then(c=>c.addAll(["./","manifest.webmanifest","icon-192.png","marks.json","fonts/tf1.ttf","fonts/tf2.ttf"].map(u=>new Request(u,{cache:"reload"})))))});
+self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(APP).then(c=>c.addAll(["./","manifest.webmanifest","icon-192.png","marks.json","fonts/tf1.ttf","fonts/tf2.ttf","fonts/tfh.ttf"].map(u=>new Request(u,{cache:"reload"})))))});
 self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch",e=>{const r=e.request,u=new URL(r.url);if(r.method!=="GET")return;
  if(u.origin===location.origin&&(u.pathname.endsWith("/version.json")||u.searchParams.has("fresh")))return; // update check: always the network
