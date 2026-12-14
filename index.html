@@ -258,9 +258,12 @@ body.rep #repbar{display:none!important}
 /* 58: level number in the zoom lens, the line reached is shaded, the mushaf's report lists every save */
 #zb svg text.lv{fill:var(--acc,#333)!important;stroke:none!important}
 .pg{isolation:isolate}
-body.full span.n.lr::before{content:"";position:absolute;left:0;right:0;height:1.9em;margin-top:-.12em;background:#7b848c4d;z-index:-1;pointer-events:none}
 .rl .it.last{background:#d9dcdf;border-color:#6b737c}.rl .it.s{background:#fdf1ef;border-color:#c0392b}
 .rl .tx em{display:block;font-style:normal;font-size:.9rem;font-weight:700;color:#0f5c46}.rl .tx em.in{color:#59626b}
+/* 59: the verse reached is shaded and its number has a fixed dark red dot; the Quran icon stays on its report */
+.shd.mkd{background:#6e7d8c26}
+body.qrep:not(.full) #full{display:none!important}
+body.qrep:not(.full) #main0 #tools>#back{display:flex!important}
 </style></head><body><main id="main0">
 <header><span style="flex:1"></span><button id="goto" aria-label="موضع وصولي"><svg viewBox="0 0 32 32"><path id="orn" d="M16 2l3.5 3.6 5-.4.9 4.9 4.3 2.6L27.500 16l2.200 3.300-4.300 2.600-.9 4.900-5-.4L16 30l-3.500-3.600-5 .4-.9-4.900-4.3-2.600L4.5 16 2.300 12.7l4.300-2.600.9-4.9 5 .4z"/><circle cx="16" cy="16" r="7"/></svg></button></header>
 <div class="sheet">
@@ -279,7 +282,7 @@ body.full span.n.lr::before{content:"";position:absolute;left:0;right:0;height:1
 <div id="toast" hidden></div>
 <div id="pop" hidden><button></button></div>
 <input type="file" id="file" accept="audio/*,video/*" hidden>
-<div id="panel" hidden><b>الإعدادات - النسخة 58</b>
+<div id="panel" hidden><b>الإعدادات - النسخة 59</b>
 <label>لون الحركات<select data-k="hk"><option value="">أسود (الأصلي)</option><option value="#d11212">أحمر</option><option value="#12803a">أخضر</option><option value="#1557c0">أزرق</option></select></label>
 <label>لون أرقام الآيات<select data-k="num"><option value="#016a63">فيروزي</option><option value="#1d6b3a">أخضر</option></select></label>
 <label>اتجاه المصحف<select data-k="nav"><option value="v">عمودي (اسحب للأعلى)</option><option value="h">أفقي (صفحة صفحة)</option></select></label>
@@ -296,7 +299,7 @@ body.full span.n.lr::before{content:"";position:absolute;left:0;right:0;height:1
 <label>لون الصحيح<input type="color" data-k="ok"></label>
 <label>لون الخطأ<input type="color" data-k="bad"></label>
 <label>لون اختلاف الحرف<input type="color" data-k="near"></label>
-<button id="try">جرّب التنبيه</button><button id="defaults">استعادة الأصل</button><div id="backup"><button id="exp">📤 تصدير</button><button id="imp">📥 استيراد</button></div>
+<button id="try">جرّب التنبيه</button><button id="defaults">إعادة الإعدادات الأصلية</button><div id="backup"><button id="exp">📤 تصدير</button><button id="imp">📥 استيراد</button></div>
 <input type="file" id="impfile" accept=".txt,.json,text/plain,application/json" hidden>
 <button id="close">رجوع</button>
 <p>خطوط المصحف (QCF4): مجمع الملك فهد لطباعة المصحف الشريف، إعداد أحمد الغريب. بيانات الصفحات: مشروع quran-qcf4 (محمد حاج ربيع).</p></div>
@@ -440,7 +443,7 @@ const label=g=>"سورة "+VS[g].s.name+" "+ar(VS[g].a);
 /* ---------- page state ---------- */
 let mode=2,state="idle",text="",sr=null,energy=0,timer=0,failed="",session=0;
 const say=m=>$("status").textContent=m;
-function page(){if(document.body.classList.contains("rep")&&history.state&&history.state.report){history.replaceState({tarteel:1},"");repFromFull=false}document.body.classList.remove("rep");stopAuto();text="";paintState=null;$("alert").hidden=true;H.hidden=true;say("");mic.textContent="ابدأ القراءة";V.scrollTop=0;
+function page(){if(document.body.classList.contains("rep")&&history.state&&history.state.report){history.replaceState({tarteel:1},"");repFromFull=false}document.body.classList.remove("rep","qrep");stopAuto();text="";paintState=null;$("alert").hidden=true;H.hidden=true;say("");mic.textContent="ابدأ القراءة";V.scrollTop=0;
  card=null;viewing=false;if(history.state&&history.state.seen)history.back();if(mode===2)draw();else list3();info();foot()}
 function lock(){const b=state!=="idle";["t2","t3","surah","juz","from","to","hist","goto"].forEach(i=>$(i).disabled=b);mic.disabled=state==="busy";foot()}
 function tab(n){mode=n;$("t2").className=n===2?"on":"";$("t3").className=n===3?"on":"";page()}
@@ -478,7 +481,7 @@ function full(on,start,keepHistory){if(document.body.classList.contains("full")=
  hidePop();if(on&&view!=="page")tab(2);
  stopAuto();const a=anchor();document.body.classList.toggle("full",on);
  if(on)$("nav").before($("tools"));else $("main0").prepend($("tools"));
- zoom=px(S.level);redraw();restore(a);plaque();
+ zoom=px(S.level);redraw();restore(a);plaque();paintShade();
  const d=document,r=d.documentElement;
  if(on){if(start){wantFs=true;return}if(history.state&&(history.state.report||history.state.tarteel))history.back();goFs()}
  else{if(wantFs){wantFs=false;goFs()}if(!keepHistory&&history.state&&history.state.full)history.back()}}
@@ -541,7 +544,7 @@ function openFind(){if(state!=="idle"){saved("أنهِ القراءة أولاً
 function closeFind(){if($("find").hidden)return;$("find").hidden=true;$("fq").blur();if(history.state&&history.state.find)history.back()}
 $("fq").oninput=()=>{shown=60;search();$("fl").scrollTop=0};
 $("srch").onclick=openFind;
-$("gear").innerHTML=ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100" style="stroke:#c9982e;stroke-width:2.600"/><circle cx="12" cy="12" r="6.600"/>')+'الإعدادات<i id="ver">58</i>';
+$("gear").innerHTML=ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100" style="stroke:#c9982e;stroke-width:2.600"/><circle cx="12" cy="12" r="6.600"/>')+'الإعدادات<i id="ver">59</i>';
 ["full","back","mk2","ab","zb","srch","rep2","gear"].forEach(i=>$("tools").append($(i)));$("main0").prepend($("tools"));
 /* while the search is open, any button of the tools row only closes it */
 $("tools").addEventListener("click",e=>{if(!$("find").hidden){e.stopPropagation();closeFind()}},true);
@@ -749,21 +752,25 @@ function markButton(){const b=$("mk2");if(!bmHtml)bmHtml=b.innerHTML;
  const ready=!!m&&font(fn),css=getComputedStyle(document.documentElement),col=css.getPropertyValue("--num").trim()||"#016a63";
  const key=mark.g+"|"+ready+"|"+col;if(key===mkShown)return;mkShown=key;
  const cv=document.createElement("canvas");cv.width=cv.height=176;const x=cv.getContext("2d");
- x.fillStyle=col+"40";x.beginPath();x.arc(88,90,ready?42:66,0,7);x.fill();x.fillStyle=col;
+ const disc=draw=>{x.beginPath();x.arc(88,90,ready?40:66,0,7);x.fillStyle=DOT;x.fill();x.save();x.clip();x.fillStyle="#fff";draw();x.restore()};x.fillStyle=col;
  if(ready){x.font="100px qcf"+fn;let q=x.measureText(m[0]);const k=156/(q.actualBoundingBoxAscent+q.actualBoundingBoxDescent);x.font=100*k+"px qcf"+fn;q=x.measureText(m[0]);
-  x.fillText(m[0],88+(q.actualBoundingBoxLeft-q.actualBoundingBoxRight)/2,88+(q.actualBoundingBoxAscent-q.actualBoundingBoxDescent)/2)}
- else{x.font="bold 64px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(ar(v.a),88,92)}
+  const at=()=>x.fillText(m[0],88+(q.actualBoundingBoxLeft-q.actualBoundingBoxRight)/2,88+(q.actualBoundingBoxAscent-q.actualBoundingBoxDescent)/2);at();disc(at)}
+ else{x.font="bold 64px sans-serif";x.textAlign="center";x.textBaseline="middle";disc(()=>x.fillText(ar(v.a),88,92))}
  const i=new Image(),t=document.createElement("span");i.alt="آية "+ar(v.a);i.src=cv.toDataURL();t.textContent=v.s.name;b.textContent="";b.append(i,t)}
 /* printed lines covered by a range of verses */
 function lineCount(a,b){let n=0;for(let p=VS[a].pg;p<=VS[b].pg;p++){let g=D.pv[p-1];for(const l of D.p[p-1][1]){if(!Array.isArray(l))continue;let hit=false;for(const x of l){if(x.length===2&&!x[1])continue;if(g>=a&&g<=b)hit=true;if(x.length===1)g++}if(hit)n++}}return n}
 const meter=document.createElement("canvas").getContext("2d");
-function centerMarks(){V.querySelectorAll("span.n[data-g]").forEach(s=>{if(!s.classList.contains("mk")){s.style.background="";return}
- const cs=getComputedStyle(s),base=document.createElement("i");base.style.cssText="display:inline-block;width:0;height:0;vertical-align:baseline";s.append(base);
- const box=s.getBoundingClientRect(),y0=base.getBoundingClientRect().top-box.top;base.remove();
- meter.font=cs.fontSize+" "+cs.fontFamily;meter.direction="ltr";meter.textAlign="left";const m=meter.measureText(s.textContent),
-  w=m.actualBoundingBoxRight+m.actualBoundingBoxLeft,x=(box.width-m.width)/2+(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2,y=y0+(m.actualBoundingBoxDescent-m.actualBoundingBoxAscent)/2,r=w*.34;
- s.style.background="radial-gradient(circle "+r+"px at "+x+"px "+y+"px,var(--mk,#d62828aa) 96%,transparent 100%)"})}
-function paintMarks(){V.querySelectorAll("span.n[data-g]").forEach(s=>{s.classList.toggle("mk",!!marked(+s.dataset.g));s.classList.toggle("lr",!!mark&&mark.g===+s.dataset.g)});centerMarks();ornament()}
+const DOT="#a81414";
+function centerMarks(){V.querySelectorAll("span.n[data-g]").forEach(s=>{s.style.background=s.style.color="";if(!s.classList.contains("mk"))return;
+ const cs=getComputedStyle(s),ink=cs.color,base=document.createElement("i");base.style.cssText="display:inline-block;width:0;height:0;vertical-align:baseline";s.append(base);
+ const box=s.getBoundingClientRect(),y0=base.getBoundingClientRect().top-box.top;base.remove();if(!box.width)return;
+ const t=s.textContent,font=cs.fontSize+" "+cs.fontFamily;meter.font=font;meter.direction="ltr";meter.textAlign="left";const m=meter.measureText(t),
+  L=m.actualBoundingBoxLeft,A=m.actualBoundingBoxAscent,w=m.actualBoundingBoxRight+L,h=A+m.actualBoundingBoxDescent,x=(box.width-m.width)/2+(m.actualBoundingBoxRight-L)/2,y=y0+(m.actualBoundingBoxDescent-A)/2,r=w*.32,
+  k=Math.max(2,window.devicePixelRatio||1),W=Math.ceil(w)+4,H=Math.ceil(h)+4,cv=document.createElement("canvas");cv.width=W*k;cv.height=H*k;const c=cv.getContext("2d");c.scale(k,k);
+ c.font=font;c.direction="ltr";c.textAlign="left";const px=2+L,py=2+A;c.fillStyle=ink;c.fillText(t,px,py);
+ c.beginPath();c.arc(W/2,H/2,r,0,7);c.fillStyle=DOT;c.fill();c.save();c.clip();c.fillStyle="#fff";c.fillText(t,px,py);c.restore();
+ s.style.color="transparent";s.style.background="url("+cv.toDataURL()+") "+(x-W/2)+"px "+(y-H/2)+"px/"+W+"px "+H+"px no-repeat"})}
+function paintMarks(){V.querySelectorAll("span.n[data-g]").forEach(s=>{s.classList.toggle("mk",!!marked(+s.dataset.g));s.classList.toggle("lr",!!mark&&mark.g===+s.dataset.g)});centerMarks();paintShade();ornament()}
 /* ---------- bookmarks: the last five quarters (rub' al-hizb) that a saved place has covered ---------- */
 /* starts of the 240 quarters: the marks printed in the mushaf, the juz starts, and the ones that open a surah */
 const QS=(()=>{const q=new Set(JZ);D.p.forEach(([,lines],p)=>{let g=D.pv[p];lines.forEach(l=>{if(Array.isArray(l))l.forEach(x=>{if(x.length===1)g++;else if(!x[1])q.add(g)})})});
@@ -787,11 +794,11 @@ function go(g){if(state!=="idle")return;if(document.body.classList.contains("rep
 let shadeT=0;function unshade(){clearTimeout(shadeT);shadeG=null;paintShade();$("shade").textContent=""}
 var shadeG=null;
 /* one box per line, from the first shaded word to the last: no gaps between words */
-function paintShade(){V.querySelectorAll(".shd").forEach(e=>e.remove());if(shadeG==null)return;
- V.querySelectorAll(".pg").forEach(sec=>{const lines=[];sec.querySelectorAll('span.w[data-g="'+shadeG+'"]').forEach(w=>{const r=w.getBoundingClientRect();if(!r.width)return;
+function paintShade(){V.querySelectorAll(".shd").forEach(e=>e.remove());const reached=document.body.classList.contains("full")&&mark?mark.g:null;
+ [reached,shadeG===reached?null:shadeG].forEach(id=>{if(id!=null)V.querySelectorAll(".pg").forEach(sec=>{const lines=[];sec.querySelectorAll('span.w[data-g="'+id+'"],span.n[data-g="'+id+'"]').forEach(w=>{const r=w.getBoundingClientRect();if(!r.width)return;
    const l=lines.find(x=>Math.abs(x.t-r.top)<r.height/2);if(l){l.l=Math.min(l.l,r.left);l.r=Math.max(l.r,r.right);l.b=Math.max(l.b,r.bottom)}else lines.push({t:r.top,b:r.bottom,l:r.left,r:r.right})});
-  const o=sec.getBoundingClientRect();lines.forEach(x=>{const i=document.createElement("i");i.className="shd";
-   i.style.cssText="left:"+(x.l-o.left-sec.clientLeft-3)+"px;top:"+(x.t-o.top-sec.clientTop)+"px;width:"+(x.r-x.l+6)+"px;height:"+(x.b-x.t)+"px";sec.append(i)})})}
+  const o=sec.getBoundingClientRect();lines.forEach(x=>{const i=document.createElement("i");i.className="shd"+(id===reached?" mkd":"");
+   i.style.cssText="left:"+(x.l-o.left-sec.clientLeft-3)+"px;top:"+(x.t-o.top-sec.clientTop)+"px;width:"+(x.r-x.l+6)+"px;height:"+(x.b-x.t)+"px";sec.append(i)})})})}
 /* a style rule, so the shade survives the page being redrawn */
 function shadeAyah(g){unshade();const n='#view span.n[data-g="'+g+'"]';shadeG=g;paintShade();setTimeout(paintShade,400);setTimeout(paintShade,1500);$("shade").textContent=n+'{--mk:#777d8466}';shadeT=setTimeout(()=>{shadeG=null;paintShade();$("shade").textContent=n+"{--mk:transparent}"},15000)}
 document.head.append(Object.assign(document.createElement("style"),{id:"shade"}));$("mic").addEventListener("click",unshade);
@@ -863,6 +870,7 @@ const wide="display:block;width:100%;margin-bottom:6px;white-space:normal";
 const picked=new Set();
 const delBar=el("div","");delBar.id="delbar";const delBack=el("button","rnd"),delGo=el("button","dgo");delBack.innerHTML=ARROW;delBack.setAttribute("aria-label","رجوع");delBar.append(delBack,delGo);$("foot").after(delBar);
 delBack.onclick=()=>{if(history.state&&history.state.report)history.back();else page()};
+$("tools").addEventListener("click",e=>{if(document.body.classList.contains("qrep")&&e.target.closest("#back")){e.stopPropagation();delBack.click()}},true);
 function delLabel(){delGo.className="dgo"+(picked.size?"":" z");delGo.textContent="🗑 حذف المحدد ("+ar(picked.size)+")";delGo.append(el("small","","اضغط مطولًا"))}
 const noDialog=()=>document.querySelectorAll(".dlg").forEach(d=>d.remove());
 function askDelete(){noDialog();const d=el("div","dlg"),m=el("div",""),row=el("span",""),no=el("button","","إلغاء"),yes=el("button","r","نعم، احذف");
@@ -881,7 +889,7 @@ function reportRow(box,k,key,title,sub,open,note,last){const row=el("div","it"+(
  ck.onclick=()=>{const on=!picked.has(key);if(on)picked.add(key);else picked.delete(key);row.classList.toggle("s",on);ck.textContent=on?"✓":"";delLabel()};
  row.append(el("i","",ar(k+1)),tx,ck);box.append(row)}
 function listReports(){view="report";$("nav").hidden=true;V.className="";V.style.fontSize="20px";V.style.paddingTop="8px";V.textContent="";V.scrollTop=0;
- noDialog();picked.clear();delLabel();const box=el("div","rl");V.append(box);
+ noDialog();picked.clear();delLabel();document.body.classList.toggle("qrep",repTab==="mark");const box=el("div","rl");V.append(box);
  if(repTab==="mark"){box.append(el("h2","","🔖 تقارير القرآن: العلامات المرجعية"));
   const list=log.filter(x=>VS[x.a]&&VS[x.b]);if(!list.length)box.append(el("p","","لا توجد مواضع محفوظة بعد. اضغط رقم الآية التي وصلت إليها ثم «حفظ»."));
   list.forEach((x,k)=>{const A=VS[x.a],B=VS[x.b],last=!k&&!!mark&&x.b===mark.g,done=covering(x.a,x.b);let i=QS.length-1;while(QS[i]>x.b)i--;if(done.length)i=done[0];
@@ -909,8 +917,8 @@ function restoreData(text){const d=JSON.parse(text);if(!d||d.app!=="tasmee")thro
  const inLog=(Array.isArray(d.log)?d.log:[]).filter(x=>x&&okG(x.a)&&okG(x.b)&&typeof x.at==="string");
  const inRep=(Array.isArray(d.reports)?d.reports:[]).filter(r=>r&&okG(r.g1)&&okG(r.g2)&&Array.isArray(r.miss)&&Array.isArray(r.extra)&&typeof r.date==="string"&&Number.isInteger(r.no));
  const lk=x=>x.at+"|"+x.a+"|"+x.b,have=new Set(log.map(lk)),newLog=inLog.filter(x=>!have.has(lk(x)));
- log=[...newLog,...log].slice(0,1000);
- if(d.mark&&okG(d.mark.g))mark={g:d.mark.g};
+ log=[...log,...newLog].slice(0,1000);
+ if(!mark&&d.mark&&okG(d.mark.g))mark={g:d.mark.g};
  const i=mark?log.findIndex(x=>x.b===mark.g):-1;if(i>0)log.unshift(...log.splice(i,1));
  const rk=r=>r.date+"|"+r.g1+"|"+r.g2+"|"+r.mode,got=new Set(reports.map(rk)),add=inRep.filter(r=>!got.has(rk(r)));
  let no=reports.reduce((m,r)=>Math.max(m,r.no),0);const used=new Set(reports.map(r=>r.no));
@@ -920,7 +928,7 @@ function restoreData(text){const d=JSON.parse(text);if(!d||d.app!=="tasmee")thro
   .forEach(p=>{const i=sets.findIndex(x=>x.g1===p.g1&&x.g2===p.g2);if(i<0)sets.push(p);else if(p.n>sets[i].n)sets[i]=p});sets=sets.slice(0,SETS);keepSets();
  const st=d.settings||{};Object.keys(st).forEach(k=>{const now=k in S?S[k]:DEF[k];if(now!==undefined&&typeof st[k]===typeof now)S[k]=st[k]});
  S.level=[0,1,2,3].includes(+S.level)?+S.level:0;S.dir=S.level===3?-1:S.level===0?1:S.dir===-1?-1:1;zoom=px(S.level);zicon(S.level);store();apply();
- const ok=put("tasmeeLog",log)&&put("tasmeeMark",mark)&&keep();ornament();return ok?"تم الاستيراد ✓ تقارير: "+ar(add.length)+"، علامات: "+ar(newLog.length):"تعذّر الحفظ على هذا المتصفح"}
+ const ok=put("tasmeeLog",log)&&put("tasmeeMark",mark)&&keep();paintMarks();return ok?"تم الاستيراد ✓ تقارير: "+ar(add.length)+"، علامات: "+ar(newLog.length):"تعذّر الحفظ على هذا المتصفح"}
 $("imp").onclick=()=>$("impfile").click();
 $("impfile").onchange=()=>{const f=$("impfile").files[0];$("impfile").value="";if(!f)return;
  f.text().then(t=>saved(restoreData(t))).catch(()=>saved("هذا ليس ملف نسخة من التطبيق"))};
