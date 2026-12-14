@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>قرآن الفجر</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f1f3f5"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="قرآن الفجر">
 
-<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Scheherazade+New&family=Tajawal:wght@400;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Scheherazade+New&family=Tajawal:wght@400;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--ink:#111;--mut:#667;--line:#d8dbe0;--ok:#1b7f3b;--bad:#c0392b;--near:#d97706;--blue:#003f8a;--green:#1d6b3a}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -255,6 +255,12 @@ body.rep #repbar{display:none!important}
 .dlg{position:fixed;inset:0;z-index:90;background:#0008;display:flex;align-items:center;justify-content:center}
 .dlg>div{background:#fff;color:#1f252d;border-radius:18px;padding:18px;width:min(300px,86vw);text-align:center}
 .dlg b{font-size:1.3rem}.dlg p{margin:8px 0 16px}.dlg span{display:flex;gap:10px}.dlg button{flex:1;margin:0;border:2px solid #4b525c;border-radius:12px;padding:10px;font-weight:700;background:#fff;color:#1f252d}.dlg button.r{background:#c0392b;border-color:#c0392b;color:#fff}
+/* 58: level number in the zoom lens, the line reached is shaded, the mushaf's report lists every save */
+#zb svg text.lv{fill:var(--acc,#333)!important;stroke:none!important}
+.pg{isolation:isolate}
+body.full span.n.lr::before{content:"";position:absolute;left:0;right:0;height:1.9em;margin-top:-.12em;background:#7b848c4d;z-index:-1;pointer-events:none}
+.rl .it.last{background:#d9dcdf;border-color:#6b737c}.rl .it.s{background:#fdf1ef;border-color:#c0392b}
+.rl .tx em{display:block;font-style:normal;font-size:.9rem;font-weight:700;color:#0f5c46}.rl .tx em.in{color:#59626b}
 </style></head><body><main id="main0">
 <header><span style="flex:1"></span><button id="goto" aria-label="موضع وصولي"><svg viewBox="0 0 32 32"><path id="orn" d="M16 2l3.5 3.6 5-.4.9 4.9 4.3 2.6L27.500 16l2.200 3.300-4.300 2.600-.9 4.900-5-.4L16 30l-3.500-3.600-5 .4-.9-4.900-4.3-2.600L4.5 16 2.300 12.7l4.300-2.600.9-4.9 5 .4z"/><circle cx="16" cy="16" r="7"/></svg></button></header>
 <div class="sheet">
@@ -273,7 +279,7 @@ body.rep #repbar{display:none!important}
 <div id="toast" hidden></div>
 <div id="pop" hidden><button></button></div>
 <input type="file" id="file" accept="audio/*,video/*" hidden>
-<div id="panel" hidden><b>الإعدادات - النسخة 57</b>
+<div id="panel" hidden><b>الإعدادات - النسخة 58</b>
 <label>لون الحركات<select data-k="hk"><option value="">أسود (الأصلي)</option><option value="#d11212">أحمر</option><option value="#12803a">أخضر</option><option value="#1557c0">أزرق</option></select></label>
 <label>لون أرقام الآيات<select data-k="num"><option value="#016a63">فيروزي</option><option value="#1d6b3a">أخضر</option></select></label>
 <label>اتجاه المصحف<select data-k="nav"><option value="v">عمودي (اسحب للأعلى)</option><option value="h">أفقي (صفحة صفحة)</option></select></label>
@@ -361,7 +367,7 @@ function marks(n){return marksOn[n]||(marksOn[n]=new FontFace("qcm"+n,"url(data:
 function tint(el,n,ch){marks(n).then(()=>{el.style.setProperty("--qm","qcm"+n);el.dataset.m=ch}).catch(()=>{})}
 function buildPage(p){const[fn,lines]=D.p[p-1];let glyph=false;if(S.script==="m"){const a=font(fn),b=font(1);glyph=a&&b}
  const sec=el("section","pg "+(p%2?"right":"left")+(glyph?"":" txt"));sec.dataset.p=p;let g=D.pv[p-1],j=0,box=null;
- const word=(x,isEnd)=>{const s=el("span",isEnd?"n":"w",glyph?x[0]:isEnd?"﴿"+ar(VS[g].a)+"﴾":x[1]);if(glyph){s.style.fontFamily="qcf"+fn;if(!isEnd)tint(s,fn,x[0])}if(outside(g))s.classList.add("out");if(!isEnd){s.dataset.g=g;s.dataset.j=j}else{s.dataset.g=g;if(marked(g))s.classList.add("mk")}return s};
+ const word=(x,isEnd)=>{const s=el("span",isEnd?"n":"w",glyph?x[0]:isEnd?"﴿"+ar(VS[g].a)+"﴾":x[1]);if(glyph){s.style.fontFamily="qcf"+fn;if(!isEnd)tint(s,fn,x[0])}if(outside(g))s.classList.add("out");if(!isEnd){s.dataset.g=g;s.dataset.j=j}else{s.dataset.g=g;if(marked(g))s.classList.add("mk");if(mark&&mark.g===g)s.classList.add("lr")}return s};
  lines.forEach(l=>{
   if(typeof l==="number"){box=null;const u=SUR[l-1],h=el("div","sh");h.dataset.s=u.id;h.innerHTML=header(u);sec.append(h);return}
   if(l==="b"){box=null;const d=el("div","bs",glyph?"\uf8d6":"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ");if(glyph){d.style.fontFamily="qcf1";tint(d,1,"\uf8d6")}sec.append(d);return}
@@ -450,7 +456,7 @@ let pinch=null,queued=0,swipe=null;
 const gap=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
 /* the button: an open mushaf with a small lens; it grows and darkens with the size */
 function zicon(k){const[f,l,pg,gd,sc,o]=[["none","#1d6b3a","none","#1d6b3a",.62,.45],["#e3f2e6","#1d6b3a","#fff","#d4a838",.74,1],["#9fd0ad","#1d6b3a","#fff","#d4a838",.87,1],["#1d6b3a","#1d6b3a","#fff","#d4a838",1,1]][k];
- $("zb").innerHTML='<svg viewBox="0 0 48 48" opacity="'+o+'"><rect x="1" y="1" width="46" height="46" rx="11" fill="'+f+'" stroke="'+l+'" stroke-width="2"/><g transform="translate(22 21) scale('+sc*1.12+') translate(-24 -24)" stroke-linejoin="round" stroke-linecap="round"><path d="M9 17.5C14 14.5 20 15 24 18C28 15 34 14.5 39 17.5V34.5C34 32 28 32.5 24 35C20 32.5 14 32 9 34.5Z" fill="'+pg+'" stroke="'+gd+'" stroke-width="2.4"/><path d="M24 18V35" stroke="'+gd+'" stroke-width="1.8" fill="none"/><path d="M13 21.5q4-1.2 7.5.4M13 25.5q4-1.2 7.5.4M13 29.5q4-1.2 7.5.4M27.5 21.9q3.5-1.6 7.5-.4M27.5 25.9q3.5-1.6 7.5-.4M27.5 29.9q3.5-1.6 7.5-.4" stroke="#1d6b3a" stroke-width="1.3" fill="none"/></g><circle cx="35" cy="35" r="7" fill="#fff" stroke="#1d6b3a" stroke-width="2.6"/><path d="M40 40l4 4" stroke="#1d6b3a" stroke-width="3.6" stroke-linecap="round"/></svg>'}
+ $("zb").innerHTML='<svg viewBox="0 0 48 48" opacity="'+o+'"><rect x="1" y="1" width="46" height="46" rx="11" fill="'+f+'" stroke="'+l+'" stroke-width="2"/><g transform="translate(22 21) scale('+sc*1.12+') translate(-24 -24)" stroke-linejoin="round" stroke-linecap="round"><path d="M9 17.5C14 14.5 20 15 24 18C28 15 34 14.5 39 17.5V34.5C34 32 28 32.5 24 35C20 32.5 14 32 9 34.5Z" fill="'+pg+'" stroke="'+gd+'" stroke-width="2.4"/><path d="M24 18V35" stroke="'+gd+'" stroke-width="1.8" fill="none"/><path d="M13 21.5q4-1.2 7.5.4M13 25.5q4-1.2 7.5.4M13 29.5q4-1.2 7.5.4M27.5 21.9q3.5-1.6 7.5-.4M27.5 25.9q3.5-1.6 7.5-.4M27.5 29.9q3.5-1.6 7.5-.4" stroke="#1d6b3a" stroke-width="1.3" fill="none"/></g><circle cx="33" cy="33" r="11" fill="#fff" stroke="#1d6b3a" stroke-width="2.6"/><path d="M41 41l4 4" stroke="#1d6b3a" stroke-width="3.6" stroke-linecap="round"/><text class="lv" x="33" y="38.6" text-anchor="middle" font-size="16" font-weight="900" font-family="sans-serif">'+ar(k+1)+'</text></svg>'}
 /* what is at the top of the screen, to keep it there when the size changes */
 function anchor(){const top=V.getBoundingClientRect().top,h=[...V.querySelectorAll(".sh")].find(x=>Math.abs(x.getBoundingClientRect().top-top)<30);
  const n=h||[...V.querySelectorAll("span.w[data-g]")].find(x=>x.getBoundingClientRect().top>=top-4);if(!n)return null;
@@ -484,7 +490,7 @@ function firstTap(e){if(!wantFs||e.target.closest("#back,#rep2,#gear,span.n"))re
 V.addEventListener("click",firstTap);$("tools").addEventListener("click",firstTap);
 /* auto scroll: one, two or three arrows; a touch on the mushaf stops it (vertical mushaf only) */
 let speed=0,raf=0,last=0,carry=0,lock_=null;
-const PAGE_SECONDS=[0,75,45,27];
+const PAGE_SECONDS=[0,120,75,45];
 function arrows(){const c=speed?"#1d6b3a":"#8aa596",ys=speed<2?[17]:speed===2?[12,22]:[8,17,26];
  $("ab").innerHTML='<svg viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="9" fill="'+(speed?"#e3f2e6":"none")+'" stroke="'+c+'" stroke-width="1.6"/>'+ys.map(y=>'<path d="M11 '+y+'l9 8l9-8" fill="none" stroke="'+c+'" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>').join("")+'</svg>';
  $("ab").hidden=S.nav!=="v";$("ab").classList.toggle("on",!!speed)}
@@ -535,7 +541,7 @@ function openFind(){if(state!=="idle"){saved("أنهِ القراءة أولاً
 function closeFind(){if($("find").hidden)return;$("find").hidden=true;$("fq").blur();if(history.state&&history.state.find)history.back()}
 $("fq").oninput=()=>{shown=60;search();$("fl").scrollTop=0};
 $("srch").onclick=openFind;
-$("gear").innerHTML=ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100" style="stroke:#c9982e;stroke-width:2.600"/><circle cx="12" cy="12" r="6.600"/>')+'الإعدادات<i id="ver">57</i>';
+$("gear").innerHTML=ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100" style="stroke:#c9982e;stroke-width:2.600"/><circle cx="12" cy="12" r="6.600"/>')+'الإعدادات<i id="ver">58</i>';
 ["full","back","mk2","ab","zb","srch","rep2","gear"].forEach(i=>$("tools").append($(i)));$("main0").prepend($("tools"));
 /* while the search is open, any button of the tools row only closes it */
 $("tools").addEventListener("click",e=>{if(!$("find").hidden){e.stopPropagation();closeFind()}},true);
@@ -757,7 +763,7 @@ function centerMarks(){V.querySelectorAll("span.n[data-g]").forEach(s=>{if(!s.cl
  meter.font=cs.fontSize+" "+cs.fontFamily;meter.direction="ltr";meter.textAlign="left";const m=meter.measureText(s.textContent),
   w=m.actualBoundingBoxRight+m.actualBoundingBoxLeft,x=(box.width-m.width)/2+(m.actualBoundingBoxRight-m.actualBoundingBoxLeft)/2,y=y0+(m.actualBoundingBoxDescent-m.actualBoundingBoxAscent)/2,r=w*.34;
  s.style.background="radial-gradient(circle "+r+"px at "+x+"px "+y+"px,var(--mk,#d62828aa) 96%,transparent 100%)"})}
-function paintMarks(){V.querySelectorAll("span.n[data-g]").forEach(s=>s.classList.toggle("mk",!!marked(+s.dataset.g)));centerMarks();ornament()}
+function paintMarks(){V.querySelectorAll("span.n[data-g]").forEach(s=>{s.classList.toggle("mk",!!marked(+s.dataset.g));s.classList.toggle("lr",!!mark&&mark.g===+s.dataset.g)});centerMarks();ornament()}
 /* ---------- bookmarks: the last five quarters (rub' al-hizb) that a saved place has covered ---------- */
 /* starts of the 240 quarters: the marks printed in the mushaf, the juz starts, and the ones that open a surah */
 const QS=(()=>{const q=new Set(JZ);D.p.forEach(([,lines],p)=>{let g=D.pv[p];lines.forEach(l=>{if(Array.isArray(l))l.forEach(x=>{if(x.length===1)g++;else if(!x[1])q.add(g)})})});
@@ -765,11 +771,10 @@ const QS=(()=>{const q=new Set(JZ);D.p.forEach(([,lines],p)=>{let g=D.pv[p];line
 const qEnd=i=>(i<QS.length-1?QS[i+1]:VS.length)-1,QN=["الأول","الثاني","الثالث","الرابع"];
 const qName=i=>"الحزب "+ar((i>>2)+1)+" - الربع "+QN[i%4];
 const covering=(a,b)=>{const r=[];for(let i=QS.length-1;i>=0;i--){const e=qEnd(i);if(e>=a&&e<=b)r.push(i)}return r};
-function lastQuarters(){const r=[];for(const x of log){for(const i of covering(x.a,x.b))if(!r.includes(i)&&!(x.del&&x.del.includes(i))){r.push(i);if(r.length===5)return r}}return r}
 function qRange(i){const a=VS[QS[i]],b=VS[qEnd(i)];return a.s===b.s?a.s.name+" "+ar(a.a)+" - "+ar(b.a):a.s.name+" "+ar(a.a)+" - "+b.s.name+" "+ar(b.a)}
 /* a new mark logs what was read since the previous one (same surah), otherwise from the surah's start */
 function setMark(g){const from=mark&&mark.g<g&&VS[mark.g].s===VS[g].s?mark.g+1:VS[g].s.start;
- mark={g};log.unshift({a:from,b:g,at:new Date().toLocaleString("ar-SA-u-ca-gregory")});log=log.slice(0,200);
+ mark={g};log.unshift({a:from,b:g,at:new Date().toLocaleString("ar-SA-u-ca-gregory")});log=log.slice(0,1000);
  const ok=put("tasmeeMark",mark)&&put("tasmeeLog",log);paintMarks();const done=covering(from,g)[0];saved(ok?done===undefined?"حُفظ موضعك ✓":"أتممت "+qName(done)+" ✓":"تعذّر الحفظ على هذا المتصفح")}
 function unmark(){if(log[0]&&mark&&log[0].b===mark.g)log.shift();mark=log[0]?{g:log[0].b}:null;put("tasmeeMark",mark);put("tasmeeLog",log);paintMarks();saved("أُلغي الحفظ")}
 const hidePop=()=>$("pop").hidden=true;
@@ -863,7 +868,7 @@ const noDialog=()=>document.querySelectorAll(".dlg").forEach(d=>d.remove());
 function askDelete(){noDialog();const d=el("div","dlg"),m=el("div",""),row=el("span",""),no=el("button","","إلغاء"),yes=el("button","r","نعم، احذف");
  row.append(no,yes);m.append(el("b","","تأكيد الحذف"),el("p","","هل تحذف المحدد ("+ar(picked.size)+")؟"),row);d.append(m);document.body.append(d);
  no.onclick=noDialog;yes.onclick=()=>{noDialog();
-  if(repTab==="mark"){log.forEach(x=>covering(x.a,x.b).forEach(i=>{if(picked.has(i))x.del=[...new Set([...(x.del||[]),i])]}));put("tasmeeLog",log)}
+  if(repTab==="mark"){const gone=!!log[0]&&picked.has(log[0]);log=log.filter(x=>!picked.has(x));if(gone){mark=log[0]?{g:log[0].b}:null;put("tasmeeMark",mark)}put("tasmeeLog",log);paintMarks()}
   else{sets=sets.filter(p=>!picked.has(p));keepSets()}
   picked.clear();listReports();saved("تم الحذف ✓")}}
 {let hold=0,held=false;const stop=()=>{clearTimeout(hold);hold=0};
@@ -871,17 +876,17 @@ function askDelete(){noDialog();const d=el("div","dlg"),m=el("div",""),row=el("s
  ["pointerup","pointerleave","pointercancel"].forEach(t=>delGo.addEventListener(t,stop));
  delGo.addEventListener("contextmenu",e=>e.preventDefault());
  delGo.onclick=()=>{if(!held&&picked.size)saved("اضغط مطولًا للحذف")}}
-function reportRow(box,k,key,title,sub,open){const row=el("div","it"+(!k&&repTab==="mark"?" new":"")),tx=el("button","tx"),ck=el("button","ck");
- tx.append(el("b","",title),el("small","",sub));tx.onclick=open;ck.setAttribute("aria-label","تحديد");
+function reportRow(box,k,key,title,sub,open,note,last){const row=el("div","it"+(last?" last":"")),tx=el("button","tx"),ck=el("button","ck");
+ tx.append(el("b","",title));if(note)tx.append(el("em",note[0]==="✓"?"":"in",note));tx.append(el("small","",sub));tx.onclick=open;ck.setAttribute("aria-label","تحديد");
  ck.onclick=()=>{const on=!picked.has(key);if(on)picked.add(key);else picked.delete(key);row.classList.toggle("s",on);ck.textContent=on?"✓":"";delLabel()};
  row.append(el("i","",ar(k+1)),tx,ck);box.append(row)}
 function listReports(){view="report";$("nav").hidden=true;V.className="";V.style.fontSize="20px";V.style.paddingTop="8px";V.textContent="";V.scrollTop=0;
  noDialog();picked.clear();delLabel();const box=el("div","rl");V.append(box);
  if(repTab==="mark"){box.append(el("h2","","🔖 تقارير القرآن: العلامات المرجعية"));
-  const open=g=>{full(true);go(g)};
-  if(mark&&VS[mark.g]){const v=VS[mark.g],b=el("button","qpos","📍 آخر موضع: "+v.s.name+" · الآية "+ar(v.a));b.onclick=()=>open(mark.g);box.append(b)}
-  const list=lastQuarters();if(!list.length)box.append(el("p","","لا توجد أرباع مكتملة بعد. اضغط رقم آخر آية في الربع ثم «حفظ»."));
-  list.forEach((i,k)=>reportRow(box,k,i,qName(i),"الجزء "+ar((i>>3)+1)+" · "+qRange(i),()=>open(qEnd(i))));return}
+  const list=log.filter(x=>VS[x.a]&&VS[x.b]);if(!list.length)box.append(el("p","","لا توجد مواضع محفوظة بعد. اضغط رقم الآية التي وصلت إليها ثم «حفظ»."));
+  list.forEach((x,k)=>{const A=VS[x.a],B=VS[x.b],last=!k&&!!mark&&x.b===mark.g,done=covering(x.a,x.b);let i=QS.length-1;while(QS[i]>x.b)i--;if(done.length)i=done[0];
+   const hz=" · الحزب "+ar((i>>2)+1),note=!done.length?"◔ في الربع "+QN[i%4]+hz:done.length===1?"✓ أتممت الربع "+QN[i%4]+hz:"✓ أتممت "+ar(done.length)+(done.length<11?" أرباع":" ربعًا")+" · حتى الربع "+QN[i%4]+hz;
+   reportRow(box,k,x,A.s===B.s?A.s.name+" · "+(x.a===x.b?"الآية "+ar(A.a):"من "+ar(A.a)+" إلى "+ar(B.a)):qRange(i),String(x.at).split(/[،,]/)[0]+(last?" · آخر ما وصلت إليه":""),()=>{full(true);go(x.b)},note,last)});return}
  box.append(el("h2","","📖 تقارير الترتيل"));
  const list=sets.filter(p=>p.tries.length);if(!list.length)box.append(el("p","","لا توجد تقارير بعد"));
  list.forEach((p,k)=>{const t=p.tries[p.tries.length-1],A=VS[p.g1],B=VS[p.g2];
@@ -904,7 +909,7 @@ function restoreData(text){const d=JSON.parse(text);if(!d||d.app!=="tasmee")thro
  const inLog=(Array.isArray(d.log)?d.log:[]).filter(x=>x&&okG(x.a)&&okG(x.b)&&typeof x.at==="string");
  const inRep=(Array.isArray(d.reports)?d.reports:[]).filter(r=>r&&okG(r.g1)&&okG(r.g2)&&Array.isArray(r.miss)&&Array.isArray(r.extra)&&typeof r.date==="string"&&Number.isInteger(r.no));
  const lk=x=>x.at+"|"+x.a+"|"+x.b,have=new Set(log.map(lk)),newLog=inLog.filter(x=>!have.has(lk(x)));
- log=[...newLog,...log].slice(0,200);
+ log=[...newLog,...log].slice(0,1000);
  if(d.mark&&okG(d.mark.g))mark={g:d.mark.g};
  const i=mark?log.findIndex(x=>x.b===mark.g):-1;if(i>0)log.unshift(...log.splice(i,1));
  const rk=r=>r.date+"|"+r.g1+"|"+r.g2+"|"+r.mode,got=new Set(reports.map(rk)),add=inRep.filter(r=>!got.has(rk(r)));
