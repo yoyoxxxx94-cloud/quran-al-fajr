@@ -234,6 +234,27 @@ body #main0 #ver{left:2px}
 .qc em{font-style:normal;font-size:1.15rem;color:#3b434d}
 #view .qm .qpos{border:2px solid #0f5c46;border-radius:14px;background:#fff;padding:8px 12px;font-size:1.15rem;font-weight:700;text-align:center}
 .qm p{margin:auto 8px;text-align:center;font-size:1.25rem;color:#3b434d}
+/* 57: round back button, two kinds of report, choose then long-press to delete */
+.rnd{flex:0 0 58px;width:58px;height:58px;align-self:center;border-radius:50%!important;border:0;padding:0!important;margin:0!important;background:var(--acc)!important;color:#fff;display:flex;align-items:center;justify-content:center}.rnd[hidden]{display:none}
+.rnd svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}
+body.rep #repbar{display:none!important}
+#delbar{display:none;gap:8px;flex:none}body.rep:not(.full) #delbar{display:flex}.sheet>#delbar{order:4;margin-bottom:7px}
+#delbar .dgo{flex:1;margin:0;min-height:58px;border-radius:18px;background:#c0392b;border:0;color:#fff;font-weight:700;font-size:1.1rem;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#delbar .dgo small{display:block;font-size:.75rem;font-weight:400}#delbar .dgo.z{opacity:.35}
+.rl{display:flex;flex-direction:column;gap:8px;padding:2px 2px 10px;text-align:right}
+.rl h2{margin:0 0 2px;padding:9px;text-align:center;font-size:1.2rem;color:#fff;background:var(--acc);border-radius:14px}
+.rl .it{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #d5d9de;border-radius:14px;padding:8px 10px;color:#1f252d}
+.rl .it.new{background:#e4f1eb;border-color:#0f5c46}.rl .it.s{background:#fdf1ef;border-color:#c0392b}
+.rl i{flex:none;width:36px;height:36px;border-radius:50%;background:#4b525c;color:#fff;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center}
+#view .rl .it button.tx{flex:1;margin:0;padding:0;border:0;background:none;box-shadow:none;text-align:right;color:inherit;font:inherit;line-height:1.6;min-width:0}
+.rl .tx b{display:block;font-size:1.1rem}.rl .tx small{display:block;font-size:.85rem;color:#555}
+#view .rl .it button.ck{flex:none;width:34px;height:34px;min-height:0;margin:0;padding:0;border:2.5px solid #4b525c;border-radius:7px;background:#fff;color:#fff;font-size:1.3rem;font-weight:700}
+#view .rl .it.s button.ck{background:#c0392b;border-color:#c0392b}
+#view .rl button.qpos{margin:0;width:100%;border:2px solid #0f5c46;border-radius:14px;background:#fff;padding:8px 12px;font-weight:700;color:#1f252d}
+.rl p{text-align:center;margin:24px 8px;color:#3b434d}
+.dlg{position:fixed;inset:0;z-index:90;background:#0008;display:flex;align-items:center;justify-content:center}
+.dlg>div{background:#fff;color:#1f252d;border-radius:18px;padding:18px;width:min(300px,86vw);text-align:center}
+.dlg b{font-size:1.3rem}.dlg p{margin:8px 0 16px}.dlg span{display:flex;gap:10px}.dlg button{flex:1;margin:0;border:2px solid #4b525c;border-radius:12px;padding:10px;font-weight:700;background:#fff;color:#1f252d}.dlg button.r{background:#c0392b;border-color:#c0392b;color:#fff}
 </style></head><body><main id="main0">
 <header><span style="flex:1"></span><button id="goto" aria-label="موضع وصولي"><svg viewBox="0 0 32 32"><path id="orn" d="M16 2l3.5 3.6 5-.4.9 4.9 4.3 2.6L27.500 16l2.200 3.300-4.300 2.600-.9 4.900-5-.4L16 30l-3.500-3.600-5 .4-.9-4.900-4.3-2.600L4.5 16 2.300 12.7l4.300-2.600.9-4.9 5 .4z"/><circle cx="16" cy="16" r="7"/></svg></button></header>
 <div class="sheet">
@@ -246,13 +267,13 @@ body #main0 #ver{left:2px}
 <div id="heard" hidden><span></span></div>
 <div id="status"></div>
 <canvas id="wave" width="600" height="26" hidden></canvas>
-<div id="foot"><button id="bk" hidden>→ رجوع</button><button id="mic">ابدأ القراءة</button></div>
+<div id="foot"><button id="bk2" class="rnd" aria-label="رجوع" hidden></button><button id="bk" hidden>→ رجوع</button><button id="mic">ابدأ القراءة</button></div>
 </div>
 </main>
 <div id="toast" hidden></div>
 <div id="pop" hidden><button></button></div>
 <input type="file" id="file" accept="audio/*,video/*" hidden>
-<div id="panel" hidden><b>الإعدادات - النسخة 56</b>
+<div id="panel" hidden><b>الإعدادات - النسخة 57</b>
 <label>لون الحركات<select data-k="hk"><option value="">أسود (الأصلي)</option><option value="#d11212">أحمر</option><option value="#12803a">أخضر</option><option value="#1557c0">أزرق</option></select></label>
 <label>لون أرقام الآيات<select data-k="num"><option value="#016a63">فيروزي</option><option value="#1d6b3a">أخضر</option></select></label>
 <label>اتجاه المصحف<select data-k="nav"><option value="v">عمودي (اسحب للأعلى)</option><option value="h">أفقي (صفحة صفحة)</option></select></label>
@@ -514,7 +535,7 @@ function openFind(){if(state!=="idle"){saved("أنهِ القراءة أولاً
 function closeFind(){if($("find").hidden)return;$("find").hidden=true;$("fq").blur();if(history.state&&history.state.find)history.back()}
 $("fq").oninput=()=>{shown=60;search();$("fl").scrollTop=0};
 $("srch").onclick=openFind;
-$("gear").innerHTML=ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100" style="stroke:#c9982e;stroke-width:2.600"/><circle cx="12" cy="12" r="6.600"/>')+'الإعدادات<i id="ver">56</i>';
+$("gear").innerHTML=ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100" style="stroke:#c9982e;stroke-width:2.600"/><circle cx="12" cy="12" r="6.600"/>')+'الإعدادات<i id="ver">57</i>';
 ["full","back","mk2","ab","zb","srch","rep2","gear"].forEach(i=>$("tools").append($(i)));$("main0").prepend($("tools"));
 /* while the search is open, any button of the tools row only closes it */
 $("tools").addEventListener("click",e=>{if(!$("find").hidden){e.stopPropagation();closeFind()}},true);
@@ -684,10 +705,11 @@ function keepTry(rp){let p=sets.find(x=>x.g1===rp.g1&&x.g2===rp.g2);if(p)sets.sp
  p.n++;p.tries.push({n:p.n,date:rp.date,mode:rp.mode,miss:rp.miss,extra:rp.extra,near:rp.near,fixed:rp.fixed,repeated:rp.repeated});{const said=[...p.tries].reverse().find(t=>!t.mode.startsWith("ترتيل")),lastT=p.tries[p.tries.length-1];p.tries=said&&said!==lastT?[said,lastT]:[lastT]}sets.unshift(p);sets=sets.slice(0,SETS);return keepSets()}
 let viewed=null;
 function foot(){const view_=mode===3&&viewing,inList=mode===3&&state==="idle"&&!viewing;
- document.body.classList.toggle("tsm",mode===3);mic.style.display=inList?"none":"";const b=$("bk");b.hidden=mode!==3;b.style.flex=inList?"1":"";b.textContent=inList?(sets.length?"أكمل الترتيل":"ابدأ الترتيل"):"→ رجوع";if(view_&&state==="idle"&&viewed)mic.textContent="🎙 سمّع من جديد"}
+ document.body.classList.toggle("tsm",mode===3);mic.style.display=inList?"none":"";const b=$("bk");b.hidden=mode!==3;$("bk2").hidden=!inList;b.style.flex=inList?"1":"";b.textContent=inList?(sets.length?"أكمل الترتيل":"ابدأ الترتيل"):"→ رجوع";if(view_&&state==="idle"&&viewed)mic.textContent="🎙 سمّع من جديد"}
 function backButton(){foot()}
 /* leave a recitation without keeping it: the earlier one stays */
 function abort(){noEnd();if(state==="idle")return;clearTimeout(settle);clearTimeout(timer);state="idle";card=null;if(sr){sr.onresult=sr.onerror=sr.onend=sr.onspeechstart=null;try{sr.abort()}catch(e){}}if(close){close();close=null}if(offline)reset();note("");say("");H.hidden=true;$("alert").hidden=true;lock();wave();mic.textContent="ابدأ القراءة"}
+const ARROW='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M7 32H55M34 10L56 32L34 54"/></svg>';$("bk2").innerHTML=ARROW;$("bk2").onclick=()=>toTarteel();
 $("bk").onclick=()=>{const busy=state!=="idle";if(!busy&&!viewing){toTarteel();return}abort();if(history.state&&history.state.seen)history.back();else if(busy)tab(3)};
 addEventListener("popstate",()=>{if(state!=="idle"){abort();if(mode===3)tab(3)}});
 /* the page is exactly as tall as what is visible, so the bottom row never falls under the edge */
@@ -743,14 +765,8 @@ const QS=(()=>{const q=new Set(JZ);D.p.forEach(([,lines],p)=>{let g=D.pv[p];line
 const qEnd=i=>(i<QS.length-1?QS[i+1]:VS.length)-1,QN=["الأول","الثاني","الثالث","الرابع"];
 const qName=i=>"الحزب "+ar((i>>2)+1)+" - الربع "+QN[i%4];
 const covering=(a,b)=>{const r=[];for(let i=QS.length-1;i>=0;i--){const e=qEnd(i);if(e>=a&&e<=b)r.push(i)}return r};
-function lastQuarters(){const r=[];for(const x of log){for(const i of covering(x.a,x.b))if(!r.includes(i)){r.push(i);if(r.length===5)return r}}return r}
+function lastQuarters(){const r=[];for(const x of log){for(const i of covering(x.a,x.b))if(!r.includes(i)&&!(x.del&&x.del.includes(i))){r.push(i);if(r.length===5)return r}}return r}
 function qRange(i){const a=VS[QS[i]],b=VS[qEnd(i)];return a.s===b.s?a.s.name+" "+ar(a.a)+" - "+ar(b.a):a.s.name+" "+ar(a.a)+" - "+b.s.name+" "+ar(b.a)}
-function quarterCards(){const box=el("div","qm"),open=g=>{full(true);go(g)};box.append(el("h2","","آخر ٥ أرباع أتممتها"));
-  if(mark&&VS[mark.g]){const v=VS[mark.g],b=el("button","qpos","📍 آخر موضع: "+v.s.name+" · الآية "+ar(v.a));b.onclick=()=>open(mark.g);box.append(b)}
-  const list=lastQuarters();if(!list.length)box.append(el("p","","لا توجد أرباع مكتملة بعد. اضغط رقم آخر آية في الربع ثم «حفظ»."));
-  list.forEach((i,k)=>{const b=el("button","qc"+(k?"":" new")),t=el("span");if(!k)t.append(el("small","","✓ آخر ربع أتممته"));
-    t.append(el("b","",qName(i)),el("em","","الجزء "+ar((i>>3)+1)+" · "+qRange(i)));b.append(el("i","",ar(k+1)),t);b.onclick=()=>open(qEnd(i));box.append(b)});
-  V.append(box)}
 /* a new mark logs what was read since the previous one (same surah), otherwise from the surah's start */
 function setMark(g){const from=mark&&mark.g<g&&VS[mark.g].s===VS[g].s?mark.g+1:VS[g].s.start;
  mark={g};log.unshift({a:from,b:g,at:new Date().toLocaleString("ar-SA-u-ca-gregory")});log=log.slice(0,200);
@@ -839,15 +855,42 @@ function practice(rp,i,word){if(trying||state!=="idle"||!SR)return;trying=true;c
  try{one.start()}catch(e){trying=false}}
 let repTab="mark",repFromFull=false;
 const wide="display:block;width:100%;margin-bottom:6px;white-space:normal";
+const picked=new Set();
+const delBar=el("div","");delBar.id="delbar";const delBack=el("button","rnd"),delGo=el("button","dgo");delBack.innerHTML=ARROW;delBack.setAttribute("aria-label","رجوع");delBar.append(delBack,delGo);$("foot").after(delBar);
+delBack.onclick=()=>{if(history.state&&history.state.report)history.back();else page()};
+function delLabel(){delGo.className="dgo"+(picked.size?"":" z");delGo.textContent="🗑 حذف المحدد ("+ar(picked.size)+")";delGo.append(el("small","","اضغط مطولًا"))}
+const noDialog=()=>document.querySelectorAll(".dlg").forEach(d=>d.remove());
+function askDelete(){noDialog();const d=el("div","dlg"),m=el("div",""),row=el("span",""),no=el("button","","إلغاء"),yes=el("button","r","نعم، احذف");
+ row.append(no,yes);m.append(el("b","","تأكيد الحذف"),el("p","","هل تحذف المحدد ("+ar(picked.size)+")؟"),row);d.append(m);document.body.append(d);
+ no.onclick=noDialog;yes.onclick=()=>{noDialog();
+  if(repTab==="mark"){log.forEach(x=>covering(x.a,x.b).forEach(i=>{if(picked.has(i))x.del=[...new Set([...(x.del||[]),i])]}));put("tasmeeLog",log)}
+  else{sets=sets.filter(p=>!picked.has(p));keepSets()}
+  picked.clear();listReports();saved("تم الحذف ✓")}}
+{let hold=0,held=false;const stop=()=>{clearTimeout(hold);hold=0};
+ delGo.addEventListener("pointerdown",()=>{held=false;stop();if(picked.size)hold=setTimeout(()=>{held=true;buzz();askDelete()},650)});
+ ["pointerup","pointerleave","pointercancel"].forEach(t=>delGo.addEventListener(t,stop));
+ delGo.addEventListener("contextmenu",e=>e.preventDefault());
+ delGo.onclick=()=>{if(!held&&picked.size)saved("اضغط مطولًا للحذف")}}
+function reportRow(box,k,key,title,sub,open){const row=el("div","it"+(!k&&repTab==="mark"?" new":"")),tx=el("button","tx"),ck=el("button","ck");
+ tx.append(el("b","",title),el("small","",sub));tx.onclick=open;ck.setAttribute("aria-label","تحديد");
+ ck.onclick=()=>{const on=!picked.has(key);if(on)picked.add(key);else picked.delete(key);row.classList.toggle("s",on);ck.textContent=on?"✓":"";delLabel()};
+ row.append(el("i","",ar(k+1)),tx,ck);box.append(row)}
 function listReports(){view="report";$("nav").hidden=true;V.className="";V.style.fontSize="20px";V.style.paddingTop="8px";V.textContent="";V.scrollTop=0;
- document.querySelectorAll("#repbar button").forEach(b=>b.className=b.dataset.rep===repTab?"on":"");
- const none=()=>line("لا توجد تقارير بعد","color:var(--mut)");
- if(repTab==="mark"){quarterCards();return}
- if(sets.length)cards(listReports);else none()}
-$("hist").onclick=()=>{page();document.body.classList.add("rep");listReports();
+ noDialog();picked.clear();delLabel();const box=el("div","rl");V.append(box);
+ if(repTab==="mark"){box.append(el("h2","","🔖 تقارير القرآن: العلامات المرجعية"));
+  const open=g=>{full(true);go(g)};
+  if(mark&&VS[mark.g]){const v=VS[mark.g],b=el("button","qpos","📍 آخر موضع: "+v.s.name+" · الآية "+ar(v.a));b.onclick=()=>open(mark.g);box.append(b)}
+  const list=lastQuarters();if(!list.length)box.append(el("p","","لا توجد أرباع مكتملة بعد. اضغط رقم آخر آية في الربع ثم «حفظ»."));
+  list.forEach((i,k)=>reportRow(box,k,i,qName(i),"الجزء "+ar((i>>3)+1)+" · "+qRange(i),()=>open(qEnd(i))));return}
+ box.append(el("h2","","📖 تقارير الترتيل"));
+ const list=sets.filter(p=>p.tries.length);if(!list.length)box.append(el("p","","لا توجد تقارير بعد"));
+ list.forEach((p,k)=>{const t=p.tries[p.tries.length-1],A=VS[p.g1],B=VS[p.g2];
+  reportRow(box,k,p,(A.s.id===B.s.id?"سورة ":"")+passage(p),t.date.split(/[،,]/)[0]+" · "+errors(t.miss.length+sorted(t.extra,p.g1,p.g2).one.length),()=>{tab(3);watch(p,t)})})}
+$("hist").onclick=()=>{page();repTab=repFromFull?"mark":"tasmee";document.body.classList.add("rep");listReports();
  try{const h=history.state;if(h&&(h.full||h.report))history.replaceState({report:1},"");else history.pushState({report:1},"")}catch(e){}};
 document.querySelectorAll("#repbar button").forEach(b=>b.onclick=()=>{repTab=b.dataset.rep;listReports()});
 /* the phone's back button leaves the reports, to where they were opened from */
+addEventListener("popstate",noDialog);
 addEventListener("popstate",()=>{if(!document.body.classList.contains("rep")||(history.state&&history.state.report))return;page();if(repFromFull){repFromFull=false;full(true,true)}});
 
 /* ---------- backup: everything saved, in one file ---------- */
