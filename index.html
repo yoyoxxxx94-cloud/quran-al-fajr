@@ -358,6 +358,10 @@ html.rot #tf .vs{grid-area:2/1/3/4;margin:0 10px;padding:0 10px;font-size:19px;l
 html.rot #tf .txt_{grid-area:3/1/4/4;align-self:stretch;margin-top:6px;padding:4px 16px;border-top:2px solid #126e37;line-height:1.9!important}
 html.rot #tf .src{grid-area:4/1/5/4;padding:2px 16px;font-size:.6rem}
 #tf .txt_ q.h{font-family:tfh,tf1,serif;font-weight:400}
+.rl .it.dl{opacity:.6;background:#f4eaea;border:2px dashed #c88}.rl .it.dl .tx b{text-decoration:line-through}.rl .it.dl i{background:#999}
+.rl .dtx{flex:1;min-width:0;text-align:right;line-height:1.6}.rl .acts{display:flex;gap:8px;margin-top:4px}
+#view .rl .it .acts button{width:auto;margin:0;padding:3px 12px;min-height:0;border:1.5px solid #14652e;border-radius:9px;background:#fff;color:#14652e;font-size:.85rem}
+#view .rl .it .acts button.x{border-color:#b3261e;color:#b3261e}
 </style></head><body><main id="main0">
 <header><span style="flex:1"></span><button id="goto" aria-label="موضع وصولي"><svg viewBox="0 0 32 32"><path id="orn" d="M16 2l3.5 3.6 5-.4.9 4.9 4.3 2.6L27.500 16l2.200 3.300-4.300 2.600-.9 4.900-5-.4L16 30l-3.500-3.600-5 .4-.9-4.900-4.3-2.600L4.5 16 2.300 12.7l4.300-2.600.9-4.9 5 .4z"/><circle cx="16" cy="16" r="7"/></svg></button></header>
 <div class="sheet">
@@ -376,7 +380,7 @@ html.rot #tf .src{grid-area:4/1/5/4;padding:2px 16px;font-size:.6rem}
 <div id="toast" hidden></div>
 <div id="pop" hidden><button></button><button>📖 تفسير</button></div>
 <input type="file" id="file" accept="audio/*,video/*" hidden>
-<div id="panel" hidden><b>الإعدادات - النسخة 65</b>
+<div id="panel" hidden><b>الإعدادات - النسخة 66</b>
 <label>لون الحركات<select data-k="hk"><option value="">أسود (الأصلي)</option><option value="#d11212">أحمر</option><option value="#12803a">أخضر</option><option value="#1557c0">أزرق</option></select></label>
 <label>لون أرقام الآيات<select data-k="num"><option value="#016a63">فيروزي</option><option value="#1d6b3a">أخضر</option></select></label>
 <label>اتجاه المصحف<select data-k="nav"><option value="v">عمودي (اسحب للأعلى)</option><option value="h">أفقي (صفحة صفحة)</option></select></label>
@@ -642,7 +646,7 @@ function openFind(){if(state!=="idle"){saved("أنهِ القراءة أولاً
 function closeFind(){if($("find").hidden)return;$("find").hidden=true;$("fq").blur();if(history.state&&history.state.find)history.back()}
 $("fq").oninput=()=>{shown=60;search();$("fl").scrollTop=0};
 $("srch").onclick=openFind;
-$("gear").innerHTML=ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100" style="stroke:#c9982e;stroke-width:2.600"/><circle cx="12" cy="12" r="6.600"/>')+'الإعدادات<i id="ver">65</i>';
+$("gear").innerHTML=ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100" style="stroke:#c9982e;stroke-width:2.600"/><circle cx="12" cy="12" r="6.600"/>')+'الإعدادات<i id="ver">66</i>';
 ["full","back","mk2","ab","zb","srch","rep2","gear"].forEach(i=>$("tools").append($(i)));$("main0").prepend($("tools"));
 /* while the search is open, any button of the tools row only closes it */
 $("tools").addEventListener("click",e=>{if(!$("find").hidden){e.stopPropagation();closeFind()}},true);
@@ -803,7 +807,9 @@ $("file").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f||
 
 /* ---------- where I reached, and the reading log ---------- */
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-let mark=load("tasmeeMark",null),log=load("tasmeeLog",[]);
+let mark=load("tasmeeMark",null),log=load("tasmeeLog",[]),trash=load("tasmeeTrash",[]);
+if(log.some(x=>!x.n)){const L=log.length;log.forEach((x,i)=>{x.n=L-i});put("tasmeeLog",log)}
+const nextN=()=>Math.max(0,...log.map(x=>x.n||0),...trash.map(x=>x.n||0))+1;
 const SETS=5000;let sets=load("tasmeeSets",[]),card=null,viewing=false;
 const keepSets=()=>put("tasmeeSets",sets);
 const passage=p=>{const a=VS[p.g1],b=VS[p.g2];return a.s.id!==b.s.id?"من "+label(p.g1)+" إلى "+label(p.g2):a.s.name+" · "+(a.a===b.a?"الآية "+ar(a.a):"الآيات "+ar(a.a)+"–"+ar(b.a))};
@@ -880,7 +886,7 @@ const covering=(a,b)=>{const r=[];for(let i=QS.length-1;i>=0;i--){const e=qEnd(i
 function qRange(i){const a=VS[QS[i]],b=VS[qEnd(i)];return a.s===b.s?a.s.name+" "+ar(a.a)+" - "+ar(b.a):a.s.name+" "+ar(a.a)+" - "+b.s.name+" "+ar(b.a)}
 /* a new mark logs what was read since the previous one (same surah), otherwise from the surah's start */
 function setMark(g){const from=mark&&mark.g<g&&VS[mark.g].s===VS[g].s?mark.g+1:VS[g].s.start;
- mark={g};log.unshift({a:from,b:g,at:new Date().toLocaleString("ar-SA-u-ca-gregory")});log=log.slice(0,1000);
+ mark={g};log.unshift({n:nextN(),a:from,b:g,at:new Date().toLocaleString("ar-SA-u-ca-gregory")});log=log.slice(0,1000);
  const ok=put("tasmeeMark",mark)&&put("tasmeeLog",log);paintMarks();const done=covering(from,g)[0];saved(ok?done===undefined?"حُفظ موضعك ✓":"أتممت "+qName(done)+" ✓":"تعذّر الحفظ على هذا المتصفح")}
 function unmark(){if(log[0]&&mark&&log[0].b===mark.g)log.shift();mark=log[0]?{g:log[0].b}:null;put("tasmeeMark",mark);put("tasmeeLog",log);paintMarks();saved("أُلغي الحفظ")}
 const hidePop=()=>$("pop").hidden=true;
@@ -975,7 +981,7 @@ const noDialog=()=>document.querySelectorAll(".dlg").forEach(d=>d.remove());
 function askDelete(){noDialog();const d=el("div","dlg"),m=el("div",""),row=el("span",""),no=el("button","","إلغاء"),yes=el("button","r","نعم، احذف");
  row.append(no,yes);m.append(el("b","","تأكيد الحذف"),el("p","","هل تحذف المحدد ("+ar(picked.size)+")؟"),row);d.append(m);document.body.append(d);
  no.onclick=noDialog;yes.onclick=()=>{noDialog();
-  if(repTab==="mark"){const gone=!!log[0]&&picked.has(log[0]);log=log.filter(x=>!picked.has(x));if(gone){mark=log[0]?{g:log[0].b}:null;put("tasmeeMark",mark)}put("tasmeeLog",log);paintMarks()}
+  if(repTab==="mark"){const gone=!!log[0]&&picked.has(log[0]);trash.push(...log.filter(x=>picked.has(x)));log=log.filter(x=>!picked.has(x));if(gone){mark=log[0]?{g:log[0].b}:null;put("tasmeeMark",mark)}put("tasmeeLog",log);put("tasmeeTrash",trash);paintMarks()}
   else{sets=sets.filter(p=>!picked.has(p));keepSets()}
   picked.clear();listReports();saved("تم الحذف ✓")}}
 {let hold=0,held=false;const stop=()=>{clearTimeout(hold);hold=0};
@@ -983,17 +989,25 @@ function askDelete(){noDialog();const d=el("div","dlg"),m=el("div",""),row=el("s
  ["pointerup","pointerleave","pointercancel"].forEach(t=>delGo.addEventListener(t,stop));
  delGo.addEventListener("contextmenu",e=>e.preventDefault());
  delGo.onclick=()=>{if(!held&&picked.size)saved("اضغط مطولًا للحذف")}}
-function reportRow(box,k,key,title,sub,open,note,last){const row=el("div","it"+(last?" last":"")),tx=el("button","tx"),ck=el("button","ck");
+function reportRow(box,k,key,title,sub,open,note,last,num){const row=el("div","it"+(last?" last":"")),tx=el("button","tx"),ck=el("button","ck");
  tx.append(el("b","",title));if(note)tx.append(el("em",note[0]==="✓"?"":"in",note));tx.append(el("small","",sub));tx.onclick=open;ck.setAttribute("aria-label","تحديد");
  ck.onclick=()=>{const on=!picked.has(key);if(on)picked.add(key);else picked.delete(key);row.classList.toggle("s",on);ck.textContent=on?"✓":"";delLabel()};
- row.append(el("i","",ar(k+1)),tx,ck);box.append(row)}
+ row.append(el("i","",ar(num||k+1)),tx,ck);box.append(row)}
+function askFinal(x){noDialog();const d=el("div","dlg"),m=el("div",""),row=el("span",""),no=el("button","","إلغاء"),yes=el("button","r","نعم، احذف نهائيًا");
+ row.append(no,yes);m.append(el("b","","حذف نهائي"),el("p","","لا يمكن استرجاعها بعد ذلك."),row);d.append(m);document.body.append(d);
+ no.onclick=noDialog;yes.onclick=()=>{noDialog();const st=V.scrollTop;trash=trash.filter(t=>t!==x);put("tasmeeTrash",trash);listReports();V.scrollTop=st}}
+function restoreOne(x){const st=V.scrollTop;trash=trash.filter(t=>t!==x);log.push(x);log.sort((p,q)=>q.n-p.n);if(log[0]===x){mark={g:x.b};put("tasmeeMark",mark)}
+ put("tasmeeLog",log);put("tasmeeTrash",trash);paintMarks();listReports();V.scrollTop=st}
+function trashRow(box,x,title){const row=el("div","it dl"),tx=el("div","tx dtx"),acts=el("div","acts"),re=el("button","","↩ استرجاع"),fin=el("button","x","حذف نهائي");
+ re.onclick=()=>restoreOne(x);fin.onclick=()=>askFinal(x);acts.append(re,fin);tx.append(el("b","",title),el("small","","🗑 محذوفة"),acts);row.append(el("i","",ar(x.n)),tx);box.append(row)}
 function listReports(){view="report";$("nav").hidden=true;V.className="";V.style.fontSize="20px";V.style.paddingTop="8px";V.textContent="";V.scrollTop=0;
  noDialog();picked.clear();delLabel();document.body.classList.toggle("qrep",repTab==="mark");const box=el("div","rl");V.append(box);
  if(repTab==="mark"){box.append(el("h2","","🔖 تقارير القرآن: العلامات المرجعية"));
-  const list=log.filter(x=>VS[x.a]&&VS[x.b]);if(!list.length)box.append(el("p","","لا توجد مواضع محفوظة بعد. اضغط رقم الآية التي وصلت إليها ثم «حفظ»."));
-  list.forEach((x,k)=>{const A=VS[x.a],B=VS[x.b],last=!k&&!!mark&&x.b===mark.g,done=covering(x.a,x.b);let i=QS.length-1;while(QS[i]>x.b)i--;if(done.length)i=done[0];
+  const list=[...log,...trash].filter(x=>VS[x.a]&&VS[x.b]).sort((p,q)=>q.n-p.n);if(!list.length)box.append(el("p","","لا توجد مواضع محفوظة بعد. اضغط رقم الآية التي وصلت إليها ثم «حفظ»."));
+  list.forEach((x,k)=>{const A=VS[x.a],B=VS[x.b],dead=trash.includes(x),last=x===log[0]&&!!mark&&x.b===mark.g,done=dead?[]:covering(x.a,x.b);let i=QS.length-1;while(QS[i]>x.b)i--;if(done.length)i=done[0];
    const hz=" · الحزب "+ar((i>>2)+1),note=!done.length?"◔ في الربع "+QN[i%4]+hz:done.length===1?"✓ أتممت الربع "+QN[i%4]+hz:"✓ أتممت "+ar(done.length)+(done.length<11?" أرباع":" ربعًا")+" · حتى الربع "+QN[i%4]+hz;
-   reportRow(box,k,x,A.s===B.s?A.s.name+" · "+(x.a===x.b?"الآية "+ar(A.a):"من "+ar(A.a)+" إلى "+ar(B.a)):qRange(i),String(x.at).split(/[،,]/)[0]+(last?" · آخر ما وصلت إليه":""),()=>{full(true);go(x.b)},note,last)});return}
+   const ttl=A.s===B.s?A.s.name+" · "+(x.a===x.b?"الآية "+ar(A.a):"من "+ar(A.a)+" إلى "+ar(B.a)):qRange(i);if(dead){trashRow(box,x,ttl);return}
+   reportRow(box,k,x,ttl,String(x.at).split(/[،,]/)[0]+(last?" · آخر ما وصلت إليه":""),()=>{full(true);go(x.b)},note,last,x.n)});return}
  box.append(el("h2","","📖 تقارير الترتيل"));
  const list=sets.filter(p=>p.tries.length);if(!list.length)box.append(el("p","","لا توجد تقارير بعد"));
  list.forEach((p,k)=>{const t=p.tries[p.tries.length-1],A=VS[p.g1],B=VS[p.g2];
@@ -1007,7 +1021,7 @@ addEventListener("popstate",()=>{if(!document.body.classList.contains("rep")||(h
 
 /* ---------- backup: everything saved, in one file ---------- */
 function backupFile(){const d=new Date(),two=n=>String(n).padStart(2,"0");
- return new File([JSON.stringify({app:"tasmee",v:1,at:d.toISOString(),settings:S,mark,log,reports,sets})],"قرآن-الفجر-نسخة-"+d.getFullYear()+"-"+two(d.getMonth()+1)+"-"+two(d.getDate())+".txt",{type:"text/plain"})}
+ return new File([JSON.stringify({app:"tasmee",v:1,at:d.toISOString(),settings:S,mark,log,trash,reports,sets})],"قرآن-الفجر-نسخة-"+d.getFullYear()+"-"+two(d.getMonth()+1)+"-"+two(d.getDate())+".txt",{type:"text/plain"})}
 function download(f){const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);saved("نزل الملف في التنزيلات")}
 $("exp").onclick=()=>{const f=backupFile();let ok=false;try{ok=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){}
  if(!ok){download(f);return}navigator.share({files:[f]}).catch(e=>{if(e.name!=="AbortError")download(f)})};
@@ -1016,7 +1030,9 @@ function restoreData(text){const d=JSON.parse(text);if(!d||d.app!=="tasmee")thro
  const inLog=(Array.isArray(d.log)?d.log:[]).filter(x=>x&&okG(x.a)&&okG(x.b)&&typeof x.at==="string");
  const inRep=(Array.isArray(d.reports)?d.reports:[]).filter(r=>r&&okG(r.g1)&&okG(r.g2)&&Array.isArray(r.miss)&&Array.isArray(r.extra)&&typeof r.date==="string"&&Number.isInteger(r.no));
  const lk=x=>x.at+"|"+x.a+"|"+x.b,have=new Set(log.map(lk)),newLog=inLog.filter(x=>!have.has(lk(x)));
- log=[...log,...newLog].slice(0,1000);
+ log=[...log,...newLog.map(x=>({...x,n:0}))].slice(0,1000);
+ const tk=new Set([...log,...trash].map(lk));trash.push(...(Array.isArray(d.trash)?d.trash:[]).filter(x=>x&&okG(x.a)&&okG(x.b)&&typeof x.at==="string"&&!tk.has(lk(x))).map(x=>({a:x.a,b:x.b,at:x.at,n:0})));
+ {const all=[...log,...trash].sort((p,q)=>(q.n||0)-(p.n||0));all.forEach((x,i)=>{x.n=all.length-i});log.sort((p,q)=>q.n-p.n);put("tasmeeTrash",trash)}
  if(!mark&&d.mark&&okG(d.mark.g))mark={g:d.mark.g};
  const i=mark?log.findIndex(x=>x.b===mark.g):-1;if(i>0)log.unshift(...log.splice(i,1));
  const rk=r=>r.date+"|"+r.g1+"|"+r.g2+"|"+r.mode,got=new Set(reports.map(rk)),add=inRep.filter(r=>!got.has(rk(r)));
@@ -1089,7 +1105,7 @@ $("gear").onclick=()=>{if(state!=="idle")return;paintDots();checkUpdate();$("pan
 addEventListener("popstate",closePanel);
 $("try").onclick=()=>{wake();buzz()};
 /* 60: the app asks version.json whether a newer release exists; the title of the settings is the button */
-const VER=65,UPD={n:0,state:"",busy:false,t:0};
+const VER=66,UPD={n:0,state:"",busy:false,t:0};
 const updEl=()=>$("panel").querySelector(".hd b");
 function paintUpd(){const b=updEl();if(!b)return;const st=UPD.state||(UPD.n>VER?"new":"");b.className=st;
  b.querySelector("span").textContent={"":"الإعدادات - النسخة "+VER,new:"اضغط للتحديث",run:"جارٍ التحديث",look:"الإعدادات - النسخة "+VER,ok:"✓ عندك آخر نسخة",off:"لا يوجد اتصال",wait:"حاول بعد دقائق"}[st]}
