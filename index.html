@@ -376,7 +376,7 @@ html.rot #tf .src{grid-area:4/1/5/4;padding:2px 16px;font-size:.6rem}
 <div id="toast" hidden></div>
 <div id="pop" hidden><button></button><button>📖 تفسير</button></div>
 <input type="file" id="file" accept="audio/*,video/*" hidden>
-<div id="panel" hidden><b>الإعدادات - النسخة 64</b>
+<div id="panel" hidden><b>الإعدادات - النسخة 65</b>
 <label>لون الحركات<select data-k="hk"><option value="">أسود (الأصلي)</option><option value="#d11212">أحمر</option><option value="#12803a">أخضر</option><option value="#1557c0">أزرق</option></select></label>
 <label>لون أرقام الآيات<select data-k="num"><option value="#016a63">فيروزي</option><option value="#1d6b3a">أخضر</option></select></label>
 <label>اتجاه المصحف<select data-k="nav"><option value="v">عمودي (اسحب للأعلى)</option><option value="h">أفقي (صفحة صفحة)</option></select></label>
@@ -642,7 +642,7 @@ function openFind(){if(state!=="idle"){saved("أنهِ القراءة أولاً
 function closeFind(){if($("find").hidden)return;$("find").hidden=true;$("fq").blur();if(history.state&&history.state.find)history.back()}
 $("fq").oninput=()=>{shown=60;search();$("fl").scrollTop=0};
 $("srch").onclick=openFind;
-$("gear").innerHTML=ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100" style="stroke:#c9982e;stroke-width:2.600"/><circle cx="12" cy="12" r="6.600"/>')+'الإعدادات<i id="ver">64</i>';
+$("gear").innerHTML=ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100" style="stroke:#c9982e;stroke-width:2.600"/><circle cx="12" cy="12" r="6.600"/>')+'الإعدادات<i id="ver">65</i>';
 ["full","back","mk2","ab","zb","srch","rep2","gear"].forEach(i=>$("tools").append($(i)));$("main0").prepend($("tools"));
 /* while the search is open, any button of the tools row only closes it */
 $("tools").addEventListener("click",e=>{if(!$("find").hidden){e.stopPropagation();closeFind()}},true);
@@ -1089,7 +1089,7 @@ $("gear").onclick=()=>{if(state!=="idle")return;paintDots();checkUpdate();$("pan
 addEventListener("popstate",closePanel);
 $("try").onclick=()=>{wake();buzz()};
 /* 60: the app asks version.json whether a newer release exists; the title of the settings is the button */
-const VER=64,UPD={n:0,state:"",busy:false,t:0};
+const VER=65,UPD={n:0,state:"",busy:false,t:0};
 const updEl=()=>$("panel").querySelector(".hd b");
 function paintUpd(){const b=updEl();if(!b)return;const st=UPD.state||(UPD.n>VER?"new":"");b.className=st;
  b.querySelector("span").textContent={"":"الإعدادات - النسخة "+VER,new:"اضغط للتحديث",run:"جارٍ التحديث",look:"الإعدادات - النسخة "+VER,ok:"✓ عندك آخر نسخة",off:"لا يوجد اتصال",wait:"حاول بعد دقائق"}[st]}
@@ -1189,5 +1189,11 @@ function openTafsir(g){const v=VS[g];$("tf")?.remove();
   const work=async()=>{while(at<all){const [k,n]=q[at++];try{await tfGet(k,n);delete tfMem[tfUrl(k,n)]}catch(e){bad++}b.textContent="جارٍ التحميل "+ar(Math.round(++done*100/all))+"٪"}};
   await Promise.all([work(),work(),work(),work()]);busy=false;b.textContent=bad?"لم يكتمل، اضغط للمحاولة":"✓ التفاسير محمّلة"};
  $("panel").querySelector('[data-k="font"]').closest("label").after(b)}
-</script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</script><script>(()=>{if(location.hostname!=="yoyoxxxx94-cloud.github.io")return;
+const send=async()=>{try{if(!navigator.onLine)return;const day=new Date().toDateString();if(localStorage.getItem("fajr-day")===day)return;
+let id=localStorage.getItem("fajr-id");if(!id){id=crypto.randomUUID();localStorage.setItem("fajr-id",id)}
+const r=await fetch("https://app-counter.yoyoxxxx94.workers.dev/ping",{method:"POST",body:JSON.stringify({app:"quran-al-fajr",id})});
+if(r.ok)localStorage.setItem("fajr-day",day)}catch(e){}};
+setTimeout(send,4000);addEventListener("online",send);document.addEventListener("visibilitychange",()=>{if(!document.hidden)send()})})()</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
 </body></html>
