@@ -362,6 +362,7 @@ html.rot #tf .src{grid-area:4/1/5/4;padding:2px 16px;font-size:.6rem}
 .rl .dtx{flex:1;min-width:0;text-align:right;line-height:1.6}.rl .acts{display:flex;gap:8px;margin-top:4px}
 #view .rl .it .acts button{width:auto;margin:0;padding:3px 12px;min-height:0;border:1.5px solid #14652e;border-radius:9px;background:#fff;color:#14652e;font-size:.85rem}
 #view .rl .it .acts button.x{border-color:#b3261e;color:#b3261e}
+#fw{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:9;background:#14532de8;color:#fff;border-radius:20px;padding:8px 18px;font-weight:700;font-size:.9rem;pointer-events:none}#fw[hidden]{display:none}
 </style></head><body><main id="main0">
 <header><span style="flex:1"></span><button id="goto" aria-label="موضع وصولي"><svg viewBox="0 0 32 32"><path id="orn" d="M16 2l3.5 3.6 5-.4.9 4.9 4.3 2.6L27.500 16l2.200 3.300-4.300 2.600-.9 4.900-5-.4L16 30l-3.500-3.600-5 .4-.9-4.900-4.3-2.600L4.5 16 2.300 12.7l4.300-2.600.9-4.9 5 .4z"/><circle cx="16" cy="16" r="7"/></svg></button></header>
 <div class="sheet">
@@ -380,7 +381,7 @@ html.rot #tf .src{grid-area:4/1/5/4;padding:2px 16px;font-size:.6rem}
 <div id="toast" hidden></div>
 <div id="pop" hidden><button></button><button>📖 تفسير</button></div>
 <input type="file" id="file" accept="audio/*,video/*" hidden>
-<div id="panel" hidden><b>الإعدادات - النسخة 67</b>
+<div id="panel" hidden><b>الإعدادات - النسخة 68</b>
 <label>لون الحركات<select data-k="hk"><option value="">أسود (الأصلي)</option><option value="#d11212">أحمر</option><option value="#12803a">أخضر</option><option value="#1557c0">أزرق</option></select></label>
 <label>لون أرقام الآيات<select data-k="num"><option value="#016a63">فيروزي</option><option value="#1d6b3a">أخضر</option></select></label>
 <label>اتجاه المصحف<select data-k="nav"><option value="v">عمودي (اسحب للأعلى)</option><option value="h">أفقي (صفحة صفحة)</option></select></label>
@@ -449,8 +450,11 @@ $("to").onchange=e=>{const v=e.target.value;if(v==="s"||v==="j")select(g1,v);els
 /* ---------- fonts and pages ---------- */
 const loaded={},FONT=n=>"https://cdn.jsdelivr.net/gh/MohamadHajjRabee/quran-qcf4@main/fonts-woff2/QCF4_Hafs_"+String(n).padStart(2,"0")+"_W.woff2";
 let noFont=false,openAt=null;
-function font(n){if(loaded[n]!==undefined)return loaded[n]===true;loaded[n]=false;
- const f=new FontFace("qcf"+n,"url("+FONT(n)+")");f.load().then(()=>{document.fonts.add(f);loaded[n]=true;noFont=false;markButton();if(openAt!==null)setTimeout(()=>{if(openAt!==null)locate(openAt)},60);if(n===1){redraw();return}secs().map(x=>+x.dataset.p).filter(p=>D.p[p-1][0]===n).forEach(p=>redraw(p));if(view==="hint")redraw()}).catch(()=>{noFont=true;delete loaded[n];say("خط مصحف المدينة يحتاج إنترنت، فعُرض النص بخط عادي.")});return false}
+let fwN=0,fwT=0;
+const fwStart=()=>{if(!fwN++)fwT=setTimeout(()=>{let b=document.getElementById("fw");if(!b){b=document.createElement("div");b.id="fw";b.textContent="⏳ جارٍ تحميل خط المصحف…";document.body.append(b)}b.hidden=false},1200)};
+const fwEnd=()=>{if(fwN&&!--fwN){clearTimeout(fwT);const b=document.getElementById("fw");if(b)b.hidden=true}};
+function font(n){if(loaded[n]!==undefined)return loaded[n]===true;loaded[n]=false;const shown=n===1||D.p[pg-1][0]===n;if(shown)fwStart();
+ const f=new FontFace("qcf"+n,"url("+FONT(n)+")");f.load().then(()=>{if(shown)fwEnd();document.fonts.add(f);loaded[n]=true;noFont=false;markButton();if(openAt!==null)setTimeout(()=>{if(openAt!==null)locate(openAt)},60);if(n===1){redraw();return}secs().map(x=>+x.dataset.p).filter(p=>D.p[p-1][0]===n).forEach(p=>redraw(p));if(view==="hint")redraw()}).catch(()=>{if(shown)fwEnd();noFont=true;delete loaded[n];say("خط مصحف المدينة يحتاج إنترنت، فعُرض النص بخط عادي.")});return false}
 const el=(tag,cls,text)=>{const d=document.createElement(tag);if(cls)d.className=cls;if(text!==undefined)d.textContent=text;return d};
 /* zoom 0 = the printed mushaf page (the smallest size); any other value is the font size in px */
 const marked=g=>!!mark&&mark.g===g;
@@ -659,7 +663,7 @@ function openFind(){if(state!=="idle"){saved("أنهِ القراءة أولاً
 function closeFind(){if($("find").hidden)return;$("find").hidden=true;$("fq").blur();if(history.state&&history.state.find)history.back()}
 $("fq").oninput=()=>{shown=60;search();$("fl").scrollTop=0};
 $("srch").onclick=openFind;
-$("gear").innerHTML=ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100" style="stroke:#c9982e;stroke-width:2.600"/><circle cx="12" cy="12" r="6.600"/>')+'الإعدادات<i id="ver">67</i>';
+$("gear").innerHTML=ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100" style="stroke:#c9982e;stroke-width:2.600"/><circle cx="12" cy="12" r="6.600"/>')+'الإعدادات<i id="ver">68</i>';
 ["full","back","mk2","ab","zb","srch","rep2","gear"].forEach(i=>$("tools").append($(i)));$("main0").prepend($("tools"));
 /* while the search is open, any button of the tools row only closes it */
 $("tools").addEventListener("click",e=>{if(!$("find").hidden){e.stopPropagation();closeFind()}},true);
@@ -1120,7 +1124,7 @@ $("gear").onclick=()=>{if(state!=="idle")return;paintDots();checkUpdate();$("pan
 addEventListener("popstate",closePanel);
 $("try").onclick=()=>{wake();buzz()};
 /* 60: the app asks version.json whether a newer release exists; the title of the settings is the button */
-const VER=67,UPD={n:0,state:"",busy:false,t:0};
+const VER=68,UPD={n:0,state:"",busy:false,t:0};
 const updEl=()=>$("panel").querySelector(".hd b");
 function paintUpd(){const b=updEl();if(!b)return;const st=UPD.state||(UPD.n>VER?"new":"");b.className=st;
  b.querySelector("span").textContent={"":"الإعدادات - النسخة "+VER,new:"اضغط للتحديث",run:"جارٍ التحديث",look:"الإعدادات - النسخة "+VER,ok:"✓ عندك آخر نسخة",off:"لا يوجد اتصال",wait:"حاول بعد دقائق"}[st]}
@@ -1220,6 +1224,16 @@ function openTafsir(g){const v=VS[g];$("tf")?.remove();
   const work=async()=>{while(at<all){const [k,n]=q[at++];try{await tfGet(k,n);delete tfMem[tfUrl(k,n)]}catch(e){bad++}b.textContent="جارٍ التحميل "+ar(Math.round(++done*100/all))+"٪"}};
   await Promise.all([work(),work(),work(),work()]);busy=false;b.textContent=bad?"لم يكتمل، اضغط للمحاولة":"✓ التفاسير محمّلة"};
  $("panel").querySelector('[data-k="font"]').closest("label").after(b)}
+{const b=document.createElement("button");b.id="fontall";b.type="button";b.textContent="⬇ تحميل المصحف كاملًا (٣٦ ميجا، بلا نت)";let busy=false;
+ const ns=[...new Set([1,...D.p.map(x=>x[0])])].sort((a,c)=>a-c);
+ b.onclick=async()=>{if(busy)return;busy=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  let done=0,bad=0,at=0;
+  try{const c=await caches.open("fajr-fonts");
+   const work=async()=>{while(at<ns.length){const u=FONT(ns[at++]);try{if(!await c.match(u)){const r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r)}}catch(e){bad++}b.textContent="جارٍ التحميل "+ar(Math.round(++done*100/ns.length))+"٪"}};
+   await Promise.all([work(),work(),work()])}catch(e){bad=1}
+  busy=false;b.textContent=bad?"لم يكتمل، اضغط للمحاولة":"✓ المصحف محمّل"};
+ try{caches.open("fajr-fonts").then(async c=>{for(const n of ns)if(!await c.match(FONT(n)))return;b.textContent="✓ المصحف محمّل"})}catch(e){}
+ $("tfall").after(b)}
 </script><script>(()=>{if(location.hostname!=="yoyoxxxx94-cloud.github.io")return;
 const send=async()=>{try{if(!navigator.onLine)return;const day=new Date().toDateString();if(localStorage.getItem("fajr-day")===day)return;
 let id=localStorage.getItem("fajr-id");if(!id){id=crypto.randomUUID();localStorage.setItem("fajr-id",id)}
