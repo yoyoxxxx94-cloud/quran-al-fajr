@@ -380,7 +380,7 @@ html.rot #tf .src{grid-area:4/1/5/4;padding:2px 16px;font-size:.6rem}
 <div id="toast" hidden></div>
 <div id="pop" hidden><button></button><button>📖 تفسير</button></div>
 <input type="file" id="file" accept="audio/*,video/*" hidden>
-<div id="panel" hidden><b>الإعدادات - النسخة 66</b>
+<div id="panel" hidden><b>الإعدادات - النسخة 67</b>
 <label>لون الحركات<select data-k="hk"><option value="">أسود (الأصلي)</option><option value="#d11212">أحمر</option><option value="#12803a">أخضر</option><option value="#1557c0">أزرق</option></select></label>
 <label>لون أرقام الآيات<select data-k="num"><option value="#016a63">فيروزي</option><option value="#1d6b3a">أخضر</option></select></label>
 <label>اتجاه المصحف<select data-k="nav"><option value="v">عمودي (اسحب للأعلى)</option><option value="h">أفقي (صفحة صفحة)</option></select></label>
@@ -528,15 +528,28 @@ function locate(g){reveal(V.querySelector('span[data-g="'+g+'"]'))}
 function follows(i){i=Math.min(i,words.length-1);const w=words[i];if(!secOf(w.pg)){pg=w.pg;draw()}else paint();
  if(NAV()==="v"||zoom)reveal(V.querySelector('span[data-g="'+w.g+'"][data-j="'+(i+base-offs[w.g])+'"]'))}
 /* redraw everything, or only page p when its font arrives */
-function redraw(p){if(view==="hint"&&hintLast){hint(hintLast);return}if(view!=="page")return;
+function redraw(p){if(view==="hint"&&hintLast){hint(hintLast);return}if(p&&view==="page"&&busyScroll()){pend.add(p);return}if(view!=="page")return;
  if(!p){const k=secOf(pg),d=k?V.scrollTop-k.offsetTop:0;draw();if(k)V.scrollTop=secOf(pg).offsetTop+d;return}
  const old=secOf(p);if(!old)return;const above=old.offsetTop<V.scrollTop,h=old.offsetHeight,s=buildPage(p);old.replaceWith(s);fitSec(s);if(above&&NAV()==="v")V.scrollTop+=s.offsetHeight-h;paint()}
 function msg(m,sub){view="msg";V.textContent="";V.className="";V.style.paddingTop="5px";V.style.fontSize="";const d=el("div","msg",m);if(sub)d.append(el("small","",sub));V.append(d)}
 /* vertical direction: keep a few pages around the one on screen */
+let lastScroll=0,idleT=0,lastSettle=0,touching=false;const pend=new Set();
+const busyScroll=()=>!speed&&(touching||Date.now()-lastScroll<200);
+/* when the scrolling has stopped: late fonts, pages above, and dropping the far pages */
+function calmDown(){clearTimeout(idleT);if(view!=="page"||NAV()!=="v"||touching)return;lastSettle=Date.now();
+ if(pend.size){const q=[...pend];pend.clear();q.forEach(p=>redraw(p))}
+ if(!secs().length)return;
+ while(+secs()[0].dataset.p>Math.max(1,pg-3)){const f=+secs()[0].dataset.p,s=buildPage(f-1),before=V.scrollHeight;V.prepend(s);fitSec(s);V.scrollTop+=V.scrollHeight-before}
+ let a=secs();while(a.length>8&&+a[0].dataset.p<pg-3){const h=a[1].offsetTop-a[0].offsetTop;a[0].remove();V.scrollTop-=h;a=secs()}
+ while(a.length>8&&+a[a.length-1].dataset.p>pg+5){a[a.length-1].remove();a=secs()}
+ paint()}
 function scrolled(){if(view!=="page"||NAV()!=="v")return;let a=secs();if(!a.length)return;
+ lastScroll=Date.now();clearTimeout(idleT);idleT=setTimeout(calmDown,180);
+ if(S.script==="m")for(let p=pg-2;p<=pg+5;p++)if(p>=1&&p<=604)font(D.p[p-1][0]);
+ if(speed&&!touching&&Date.now()-lastSettle>2000){calmDown();a=secs();if(!a.length)return}
  const first=+a[0].dataset.p,last=+a[a.length-1].dataset.p;
- if(last<604&&V.scrollTop+2.5*V.clientHeight>V.scrollHeight){const s=buildPage(last+1);V.append(s);fitSec(s);paint();a=secs();if(a.length>7){const h=a[1].offsetTop-a[0].offsetTop;a[0].remove();V.scrollTop-=h}}
- else if(first>1&&V.scrollTop<1.5*V.clientHeight){const s=buildPage(first-1),before=V.scrollHeight;V.prepend(s);fitSec(s);V.scrollTop+=V.scrollHeight-before;paint();a=secs();if(a.length>7)a[a.length-1].remove()}
+ if(last<604&&V.scrollTop+2.5*V.clientHeight>V.scrollHeight){const s=buildPage(last+1);V.append(s);fitSec(s);paint()}
+ else if(first>1&&V.scrollTop<.6*V.clientHeight){const s=buildPage(first-1),before=V.scrollHeight;V.prepend(s);fitSec(s);V.scrollTop+=V.scrollHeight-before;paint();a=secs();if(a.length>10)a[a.length-1].remove()}
  const y=V.scrollTop+V.clientHeight*.4,c=secs().find(x=>x.offsetTop+x.offsetHeight>y);
  if(c&&+c.dataset.p!==pg){pg=+c.dataset.p;info()}
  if(state==="idle"&&VS[g1].pg!==pg){const h=secOf(VS[g1].pg);if(!h||h.offsetTop+h.offsetHeight<=V.scrollTop+8||h.offsetTop>=V.scrollTop+V.clientHeight-8)aim(D.pv[pg-1],"s")}}
@@ -646,7 +659,7 @@ function openFind(){if(state!=="idle"){saved("أنهِ القراءة أولاً
 function closeFind(){if($("find").hidden)return;$("find").hidden=true;$("fq").blur();if(history.state&&history.state.find)history.back()}
 $("fq").oninput=()=>{shown=60;search();$("fl").scrollTop=0};
 $("srch").onclick=openFind;
-$("gear").innerHTML=ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100" style="stroke:#c9982e;stroke-width:2.600"/><circle cx="12" cy="12" r="6.600"/>')+'الإعدادات<i id="ver">66</i>';
+$("gear").innerHTML=ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100" style="stroke:#c9982e;stroke-width:2.600"/><circle cx="12" cy="12" r="6.600"/>')+'الإعدادات<i id="ver">67</i>';
 ["full","back","mk2","ab","zb","srch","rep2","gear"].forEach(i=>$("tools").append($(i)));$("main0").prepend($("tools"));
 /* while the search is open, any button of the tools row only closes it */
 $("tools").addEventListener("click",e=>{if(!$("find").hidden){e.stopPropagation();closeFind()}},true);
@@ -676,6 +689,8 @@ V.addEventListener("touchend",e=>{if(pinch){if(e.touches.length<2){pinch=null;st
  if(!swipe||view!=="page"||NAV()!=="h")return;const dx=e.changedTouches[0].clientX-swipe.x,dy=e.changedTouches[0].clientY-swipe.y;
  if(Date.now()-swipe.t<800&&Math.abs(dx)>50&&Math.abs(dx)>1.7*Math.abs(dy))turn(dx>0?1:-1);swipe=null},{passive:true});
 V.addEventListener("touchcancel",()=>{pinch=swipe=null},{passive:true});
+V.addEventListener("touchstart",()=>{touching=true},{passive:true});
+const lift=()=>{touching=false;clearTimeout(idleT);idleT=setTimeout(calmDown,250)};V.addEventListener("touchend",lift,{passive:true});V.addEventListener("touchcancel",lift,{passive:true});
 V.addEventListener("scroll",()=>{scrolled();infoSoon()},{passive:true});
 document.addEventListener("contextmenu",e=>e.preventDefault());
 document.addEventListener("selectstart",e=>e.preventDefault());
@@ -1105,7 +1120,7 @@ $("gear").onclick=()=>{if(state!=="idle")return;paintDots();checkUpdate();$("pan
 addEventListener("popstate",closePanel);
 $("try").onclick=()=>{wake();buzz()};
 /* 60: the app asks version.json whether a newer release exists; the title of the settings is the button */
-const VER=66,UPD={n:0,state:"",busy:false,t:0};
+const VER=67,UPD={n:0,state:"",busy:false,t:0};
 const updEl=()=>$("panel").querySelector(".hd b");
 function paintUpd(){const b=updEl();if(!b)return;const st=UPD.state||(UPD.n>VER?"new":"");b.className=st;
  b.querySelector("span").textContent={"":"الإعدادات - النسخة "+VER,new:"اضغط للتحديث",run:"جارٍ التحديث",look:"الإعدادات - النسخة "+VER,ok:"✓ عندك آخر نسخة",off:"لا يوجد اتصال",wait:"حاول بعد دقائق"}[st]}
@@ -1133,7 +1148,7 @@ const openSection=h=>{$("panel").querySelectorAll(".gh").forEach(x=>{const on=x=
  hd.append(P.querySelector("b"),cl);P.prepend(hd);
  sections.forEach(([ic,t,els])=>{const h=document.createElement("button"),b=document.createElement("div");h.className="gh";h.innerHTML="<i>"+ic+"</i><span>"+t+"</span><em>▾</em>";h.setAttribute("aria-expanded","false");
   b.className="gb";b.hidden=true;b.append(...els);h.onclick=()=>openSection(b.hidden?h:null);at.after(h);h.after(b);at=b})}
-new ResizeObserver(()=>fit()).observe(V);
+let fitT=0;const fitSoon=()=>{clearTimeout(fitT);if(busyScroll()){fitT=setTimeout(fitSoon,200);return}fit()};new ResizeObserver(fitSoon).observe(V);
 if(!load("tasmeeSetsMade",0)){sets=[];[...reports].reverse().forEach(r=>{if(VS[r.g1]&&VS[r.g2]&&Array.isArray(r.miss))keepTry({...r,mode:String(r.mode||"ترتيل"),date:String(r.date||""),extra:r.extra||[],near:r.near||[],fixed:r.fixed||[]})});put("tasmeeSetsMade",1)}
 apply();setWords();sync();page();ornament();arrows();full(true,true);
 if(mark&&VS[mark.g]){openAt=mark.g;go(mark.g);const stop=()=>{openAt=null};V.addEventListener("touchstart",stop,{once:true,passive:true});V.addEventListener("wheel",stop,{once:true,passive:true});setTimeout(stop,8000)}
